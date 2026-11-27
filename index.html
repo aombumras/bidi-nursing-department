@@ -16,8 +16,6 @@
     body.is-admin .admin-only { display: inline-flex; }
     .admin-block { display: none; }
     body.is-admin .admin-block { display: block; }
-    #initial-loader { transition: opacity 0.3s ease, visibility 0.3s ease; }
-    #initial-loader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
 
     /* กรอบทองเรืองแสง (Glowing Gold Frame) */
     .gold-glow-frame {
@@ -41,21 +39,6 @@
   </style>
 </head>
 <body class="antialiased">
-
-  <!-- หน้าจอโหลดเริ่มต้น -->
-  <div id="initial-loader" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#0f294a] via-[#163a66] to-[#0284c7] flex flex-col items-center justify-center text-white px-4">
-    <div class="w-20 h-20 rounded-3xl bg-white/10 backdrop-blur-md gold-glow-frame flex items-center justify-center mb-5 animate-pulse">
-      <svg viewBox="0 0 100 100" class="w-14 h-14">
-        <circle cx="50" cy="50" r="46" fill="#0f294a"/>
-        <circle cx="50" cy="50" r="41" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
-        <path d="M50 22 L50 78 M32 50 L68 50" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="50" cy="50" r="10" fill="#0284c7"/>
-        <text x="50" y="90" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold" font-family="sans-serif">BIDI</text>
-      </svg>
-    </div>
-    <h2 class="font-display text-lg sm:text-xl font-bold tracking-wide text-center">กลุ่มการพยาบาล สถาบันบำราศนราดูร</h2>
-    <p class="text-amber-300 text-xs sm:text-sm mt-1">BIDI Nursing Department | กรมควบคุมโรค</p>
-  </div>
 
   <!-- แถบเครื่องมือผู้ดูแลระบบ -->
   <div class="admin-block bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-950 px-4 py-2.5 shadow-md border-b border-amber-500">
@@ -120,7 +103,7 @@
     <!-- 1. แบนเนอร์หลัก (ลดขนาดหัวข้อลง + ขยายภาพขวามือให้ใหญ่ขึ้น + กรอบทองเรืองแสง) -->
     <section id="home" class="bg-gradient-to-br from-[#0f294a] via-[#153963] to-[#0369a1] text-white py-10 sm:py-14 border-b-2 border-amber-400/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- ฝั่งซ้าย 6 คอลัมน์: ข้อความกระชับ ขนาดหัวข้อพอดีไม่ใหญ่เกินไป -->
+        <!-- ฝั่งซ้าย 6 คอลัมน์ -->
         <div class="lg:col-span-6 space-y-4">
           <span class="inline-flex items-center gap-1.5 bg-amber-400/15 border border-amber-300/50 text-amber-200 text-xs font-display px-3.5 py-1 rounded-full shadow-[0_0_12px_rgba(251,191,36,0.25)]">
             ✨ ศูนย์ความเป็นเลิศทางการพยาบาลโรคติดเชื้อและโรคอุบัติใหม่
@@ -159,14 +142,14 @@
       </div>
     </section>
 
-    <!-- 2. ผู้บริหารและทีมบริหารกลุ่มการพยาบาล (ขยายรูปหัวหน้าพยาบาลให้ใหญ่ขึ้น + กรอบทองเรืองแสง) -->
+    <!-- 2. ผู้บริหารและทีมบริหารกลุ่มการพยาบาล -->
     <section id="executives" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-8">
         <span class="text-amber-600 font-display font-semibold text-xs sm:text-sm uppercase tracking-wider">Nursing Leadership</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-[#0f294a] mt-1">ผู้บริหารและทีมบริหารกลุ่มการพยาบาล</h2>
       </div>
 
-      <!-- การ์ดหัวหน้ากลุ่มการพยาบาล (ขยายวงกลมรูปโปรไฟล์เป็น w-44 h-44 sm:w-48 sm:h-48) -->
+      <!-- การ์ดหัวหน้ากลุ่มการพยาบาล (ขยายวงกลมรูปโปรไฟล์เป็น w-44 h-44 sm:w-48 sm:h-48 + กรอบทองเรืองแสง) -->
       <div class="max-w-lg mx-auto bg-white rounded-3xl p-7 text-center gold-glow-frame relative">
         <div class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto mb-5 bg-slate-100 rounded-full">
           <img id="chief-img" src="" alt="หัวหน้ากลุ่มการพยาบาล" class="w-full h-full object-cover rounded-full gold-avatar-ring hidden">
@@ -407,8 +390,8 @@
 
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzzND8Kvi6-YsuCiQjrviN778yy-6Be2ANHot7YM11IZQMmKyqMgU5cw9-GGuchM6pA/exec';
-    const CACHE_KEY = 'bidi_nursing_cache_v3';
-    const HOME_LIMIT = 6;       // แสดงหน้าหลักสูงสุด 6 การ์ดต่อหมวด
+    const CACHE_KEY = 'bidi_nursing_cache_v5';
+    const HOME_LIMIT = 6;        // แสดงหน้าหลักสูงสุด 6 การ์ดต่อหมวด
     const ARCHIVE_PER_PAGE = 18; // หน้ารวมเฉพาะแสดง 18 การ์ดต่อหน้า
 
     let sessionPassword = '';
@@ -417,8 +400,6 @@
     let curTarget = '';
     let curSection = '';
     let curIdx = -1;
-
-    // สถานะหน้ารวมเฉพาะ (Archive View)
     let archiveSection = '';
     let archivePage = 1;
 
@@ -461,25 +442,16 @@
       news: []
     };
 
-    function hideInitialLoader() {
-      const loader = document.getElementById('initial-loader');
-      if (loader && !loader.classList.contains('fade-out')) {
-        loader.classList.add('fade-out');
+    (function initApp() {
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) applyData(JSON.parse(cached));
+        else renderAll();
+      } catch (e) {
+        renderAll();
       }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderMenus();
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (cached) {
-        try {
-          applyData(JSON.parse(cached));
-          hideInitialLoader();
-        } catch (e) {}
-      }
-      setTimeout(hideInitialLoader, 3500);
       loadFromSheetJSONP(false);
-    });
+    })();
 
     function applyData(d) {
       if (!d) return;
@@ -491,6 +463,7 @@
       if (Array.isArray(d.congratulations)) siteData.congratulations = d.congratulations;
       if (Array.isArray(d.news)) siteData.news = d.news;
       renderAll();
+      if (archiveSection) renderArchivePage();
     }
 
     function loadFromSheetJSONP(notify) {
@@ -504,17 +477,15 @@
         if (json && json.status === 'success' && json.data) {
           applyData(json.data);
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(siteData)); } catch (e) {}
-          hideInitialLoader();
-          if (notify) Swal.fire({ icon: 'success', title: 'ซิงค์ข้อมูลล่าสุดเรียบร้อย', timer: 1300, showConfirmButton: false });
-        } else {
-          hideInitialLoader();
+          if (notify && typeof Swal !== 'undefined') {
+            Swal.fire({ icon: 'success', title: 'ซิงค์ข้อมูลล่าสุดเรียบร้อย', timer: 1300, showConfirmButton: false });
+          }
         }
       };
 
       script.onerror = function() {
         delete window[cbName];
-        hideInitialLoader();
-        if (notify) Swal.fire('เชื่อมต่อไม่สำเร็จ', 'กรุณาตรวจสอบการ Deploy Apps Script', 'error');
+        if (notify) alert('เชื่อมต่อฐานข้อมูลไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต');
       };
 
       script.src = GAS_URL + '?callback=' + cbName + '&t=' + Date.now();
@@ -558,12 +529,14 @@
           document.body.classList.add('is-admin');
           closeModal('login-modal');
           renderAll();
-          Swal.fire({ icon: 'success', title: 'เข้าสู่โหมดผู้ดูแลระบบ', timer: 1200, showConfirmButton: false });
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({ icon: 'success', title: 'เข้าสู่โหมดผู้ดูแลระบบ', timer: 1200, showConfirmButton: false });
+          }
         } else {
-          Swal.fire('รหัสผ่านไม่ถูกต้อง', 'กรุณาลองใหม่อีกครั้ง', 'error');
+          alert('รหัสผ่านไม่ถูกต้อง');
         }
       } catch (e) {
-        Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ตรวจสอบสิทธิ์ได้', 'error');
+        alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ตรวจสอบสิทธิ์ได้');
       } finally {
         btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ';
       }
@@ -578,15 +551,17 @@
 
     function openModal(id) {
       const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
+      if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
     }
 
     function closeModal(id) {
       const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
       pendingBase64 = null;
+    }
+
+    function escAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function getMenus() {
@@ -601,8 +576,8 @@
       const menus = getMenus();
       document.getElementById('menu-editor-list').innerHTML = menus.map((m, idx) => `
         <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
-          <input type="text" id="menu-icon-${idx}" value="${m.icon}" class="w-14 text-center border rounded-lg py-1.5 text-base">
-          <input type="text" id="menu-label-${idx}" value="${m.label}" class="flex-1 border rounded-lg px-3 py-1.5 text-sm">
+          <input type="text" id="menu-icon-${idx}" value="${escAttr(m.icon)}" class="w-14 text-center border rounded-lg py-1.5 text-base">
+          <input type="text" id="menu-label-${idx}" value="${escAttr(m.label)}" class="flex-1 border rounded-lg px-3 py-1.5 text-sm">
         </div>
       `).join('');
       openModal('menu-modal');
@@ -691,29 +666,20 @@
         renderAll();
         closeModal('single-modal');
         await saveAllToSheet(true);
-        Swal.fire({ icon: 'success', title: 'อัปเดตรูปภาพเรียบร้อย', timer: 1200, showConfirmButton: false });
       } catch (err) {
-        Swal.fire('อัปโหลดรูปไม่สำเร็จ', err.message, 'error');
+        alert('อัปโหลดรูปไม่สำเร็จ: ' + err.message);
       } finally {
         btn.disabled = false; btn.textContent = 'อัปโหลดและบันทึก';
       }
     }
 
     function editSetting(key, label) {
-      Swal.fire({
-        title: label,
-        input: 'textarea',
-        inputValue: siteData.settings[key] || '',
-        showCancelButton: true,
-        confirmButtonText: 'บันทึก',
-        cancelButtonText: 'ยกเลิก'
-      }).then(result => {
-        if (result.isConfirmed && result.value.trim() !== '') {
-          siteData.settings[key] = result.value.trim();
-          renderAll();
-          saveAllToSheet(true);
-        }
-      });
+      const val = prompt(label, siteData.settings[key] || '');
+      if (val !== null && val.trim() !== '') {
+        siteData.settings[key] = val.trim();
+        renderAll();
+        saveAllToSheet(true);
+      }
     }
 
     const FIELDS = {
@@ -736,8 +702,8 @@
       document.getElementById('item-fields').innerHTML = FIELDS[sec].map(f => `
         <div>
           <label class="block text-xs font-semibold mb-1">${f.l}</label>
-          ${f.ta ? `<textarea id="f-${f.k}" rows="2" class="w-full border rounded-xl px-3 py-1.5 text-sm">${item[f.k] || ''}</textarea>`
-                 : `<input type="text" id="f-${f.k}" value="${(item[f.k] || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-1.5 text-sm">`}
+          ${f.ta ? `<textarea id="f-${f.k}" rows="2" class="w-full border rounded-xl px-3 py-1.5 text-sm">${escAttr(item[f.k])}</textarea>`
+                 : `<input type="text" id="f-${f.k}" value="${escAttr(item[f.k])}" class="w-full border rounded-xl px-3 py-1.5 text-sm">`}
         </div>
       `).join('');
       openModal('item-modal');
@@ -761,1111 +727,72 @@
         if (archiveSection) renderArchivePage();
         closeModal('item-modal');
         await saveAllToSheet(true);
-        Swal.fire({ icon: 'success', title: 'บันทึกข้อมูลเรียบร้อย', timer: 1200, showConfirmButton: false });
       } catch (err) {
-        Swal.fire('บันทึกไม่สำเร็จ', err.message, 'error');
+        alert('บันทึกไม่สำเร็จ: ' + err.message);
       } finally {
         btn.disabled = false; btn.textContent = 'บันทึกข้อมูล';
       }
     }
 
     function delItem(sec, idx) {
-      Swal.fire({
-        title: 'ยืนยันการลบรายการนี้?',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#dc2626',
-        confirmButtonText: 'ลบรายการ',
-        cancelButtonText: 'ยกเลิก'
-      }).then(res => {
-        if (res.isConfirmed) {
-          siteData[sec].splice(idx, 1);
-          renderAll();
-          if (archiveSection) renderArchivePage();
-          saveAllToSheet(true);
-        }
-      });
-    }
-
-    function openReader(badge, title, meta, body, img) {
-      document.getElementById('r-badge').textContent = badge;
-      document.getElementById('r-title').textContent = title;
-      document.getElementById('r-meta').textContent = meta;
-      document.getElementById('r-body').textContent = body;
-      const rImg = document.getElementById('r-img');
-      if (img) { rImg.src = img; rImg.classList.remove('hidden'); }
-      else { rImg.classList.add('hidden'); }
-      openModal('reader-modal');
-    }
-
-    // สร้าง HTML การ์ดแต่ละหมวดหมู่ (ใช้ร่วมกันทั้งหน้าหลัก 6 การ์ด และหน้ารวม 18 การ์ด)
-    function buildCardHTML(sec, item, realIndex) {
-      if (sec === 'units') {
-        return `
-          <div class="bg-slate-50 rounded-2xl overflow-hidden gold-glow-card flex flex-col">
-            <div class="relative h-44 bg-slate-200">
-              <img src="${item.imageUrl || ''}" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-[#0f294a]/90 border border-amber-400/60 text-amber-200 text-xs px-2.5 py-1 rounded-lg">${item.category}</span>
-              <div class="admin-only absolute top-3 right-3 gap-1">
-                <button type="button" onclick="openItemModal('units', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
-                <button type="button" onclick="delItem('units', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
-              </div>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <h3 class="font-bold text-base text-[#0f294a]">${item.name}</h3>
-              <p class="text-xs text-sky-700 mt-1">หัวหน้าหน่วยงาน: ${item.headName} | โทร: ${item.phone}</p>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${item.description}</p>
-              <button type="button" onclick='openReader(${JSON.stringify(item.category)}, ${JSON.stringify(item.name)}, ${JSON.stringify("หัวหน้า: " + item.headName + " | โทร: " + item.phone)}, ${JSON.stringify(item.description)}, ${JSON.stringify(item.imageUrl || "")})' class="mt-3 text-amber-700 hover:text-amber-900 text-xs font-semibold text-left">อ่านรายละเอียด →</button>
-            </div>
-          </div>`;
-      }
-
-      if (sec === 'albums') {
-        return `
-          <div class="bg-white rounded-2xl overflow-hidden gold-glow-card flex flex-col">
-            <div class="relative h-48 bg-slate-200 cursor-pointer" onclick='openReader(${JSON.stringify(item.category)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.date)}, ${JSON.stringify(item.description)}, ${JSON.stringify(item.coverUrl || "")})'>
-              <img src="${item.coverUrl || ''}" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-[#0f294a]/90 border border-amber-400/60 text-amber-200 text-xs px-2.5 py-1 rounded-lg">${item.category}</span>
-              <div class="admin-only absolute top-3 right-3 gap-1" onclick="event.stopPropagation()">
-                <button type="button" onclick="openItemModal('albums', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
-                <button type="button" onclick="delItem('albums', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
-              </div>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <p class="text-xs text-slate-400">${item.date}</p>
-              <h3 class="font-bold text-base text-[#0f294a] mt-1 line-clamp-2">${item.title}</h3>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${item.description}</p>
-            </div>
-          </div>`;
-      }
-
-      if (sec === 'compliments') {
-        // ปรับภาพหมวดคำชมเชยบุคลากรเป็นสัดส่วนแนวตั้ง aspect-[3/4]
-        return `
-          <div class="bg-white rounded-2xl overflow-hidden gold-glow-card flex flex-col">
-            <div class="relative aspect-[3/4] bg-slate-100 cursor-pointer" onclick='openReader(${JSON.stringify(item.badge)}, ${JSON.stringify(item.staffOrUnit)}, ${JSON.stringify("โดย: " + item.sender + " | " + item.date)}, ${JSON.stringify(item.message)}, ${JSON.stringify(item.imageUrl || "")})'>
-              <img src="${item.imageUrl || ''}" class="w-full h-full object-cover object-top">
-              <span class="absolute top-3 left-3 bg-emerald-700/95 border border-amber-300/70 text-white text-xs px-2.5 py-1 rounded-full shadow">${item.badge}</span>
-              <div class="admin-only absolute top-3 right-3 gap-1" onclick="event.stopPropagation()">
-                <button type="button" onclick="openItemModal('compliments', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
-                <button type="button" onclick="delItem('compliments', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
-              </div>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <h3 class="font-bold text-base text-[#0f294a]">${item.staffOrUnit}</h3>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 italic flex-1">"${item.message}"</p>
-              <div class="mt-3 pt-3 border-t flex justify-between text-xs text-slate-500">
-                <span>โดย: ${item.sender}</span>
-                <button type="button" onclick='openReader(${JSON.stringify(item.badge)}, ${JSON.stringify(item.staffOrUnit)}, ${JSON.stringify("โดย: " + item.sender + " | " + item.date)}, ${JSON.stringify(item.message)}, ${JSON.stringify(item.imageUrl || "")})' class="text-amber-700 font-semibold">อ่านทั้งหมด →</button>
-              </div>
-            </div>
-          </div>`;
-      }
-
-      if (sec === 'congratulations') {
-        return `
-          <div class="bg-white rounded-2xl overflow-hidden gold-glow-card flex flex-col">
-            <div class="relative h-48 bg-amber-50">
-              <img src="${item.imageUrl || ''}" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-semibold text-xs px-2.5 py-1 rounded-full shadow">${item.awardType}</span>
-              <div class="admin-only absolute top-3 right-3 gap-1">
-                <button type="button" onclick="openItemModal('congratulations', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
-                <button type="button" onclick="delItem('congratulations', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
-              </div>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <p class="text-xs text-amber-700 font-semibold">${item.personName}</p>
-              <h3 class="font-bold text-base text-[#0f294a] mt-1 line-clamp-2">${item.title}</h3>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${item.detail}</p>
-              <button type="button" onclick='openReader(${JSON.stringify(item.awardType)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.personName + " | " + item.date)}, ${JSON.stringify(item.detail)}, ${JSON.stringify(item.imageUrl || "")})' class="mt-3 text-amber-700 text-xs font-semibold text-left">อ่านรายละเอียด →</button>
-            </div>
-          </div>`;
-      }
-
-      if (sec === 'news') {
-        return `
-          <div class="bg-slate-50 rounded-2xl overflow-hidden gold-glow-card flex flex-col">
-            <div class="relative h-44 bg-slate-200">
-              <img src="${item.imageUrl || ''}" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-red-600 border border-amber-300/60 text-white text-xs px-2.5 py-1 rounded-lg">${item.type}</span>
-              <div class="admin-only absolute top-3 right-3 gap-1">
-                <button type="button" onclick="openItemModal('news', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
-                <button type="button" onclick="delItem('news', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
-              </div>
-            </div>
-            <div class="p-5 flex-1 flex flex-col">
-              <p class="text-xs text-slate-400">${item.date}</p>
-              <h3 class="font-bold text-base text-[#0f294a] mt-1 line-clamp-2">${item.title}</h3>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${item.summary}</p>
-              <button type="button" onclick='openReader(${JSON.stringify(item.type)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.date)}, ${JSON.stringify(item.detail)}, ${JSON.stringify(item.imageUrl || "")})' class="mt-3 text-amber-700 text-xs font-semibold text-left">อ่านประกาศฉบับเต็ม →</button>
-            </div>
-          </div>`;
-      }
-      return '';
-    }
-
-    // เปิดหน้ารวมเฉพาะหมวดหมู่ (18 การ์ดต่อหน้า + แบ่งหน้า)
-    function openArchiveView(sec, page = 1) {
-      archiveSection = sec;
-      archivePage = page;
-      document.getElementById('main-home-view').classList.add('hidden');
-      document.getElementById('archive-view').classList.remove('hidden');
-      document.getElementById('archive-title').textContent = SECTION_TITLES[sec] || 'รายการทั้งหมด';
-      document.getElementById('archive-add-btn').onclick = () => openItemModal(sec);
-      renderArchivePage();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function closeArchiveView() {
-      if (!archiveSection) return;
-      archiveSection = '';
-      document.getElementById('archive-view').classList.add('hidden');
-      document.getElementById('main-home-view').classList.remove('hidden');
-    }
-
-    function renderArchivePage() {
-      if (!archiveSection) return;
-      const list = siteData[archiveSection] || [];
-      const totalItems = list.length;
-      const totalPages = Math.max(1, Math.ceil(totalItems / ARCHIVE_PER_PAGE));
-      if (archivePage > totalPages) archivePage = totalPages;
-
-      const startIdx = (archivePage - 1) * ARCHIVE_PER_PAGE;
-      const endIdx = startIdx + ARCHIVE_PER_PAGE;
-      const slice = list.slice(startIdx, endIdx);
-
-      document.getElementById('archive-subtitle').textContent =
-        `ทั้งหมด ${totalItems} รายการ (หน้า ${archivePage} จาก ${totalPages} | แสดงหน้าละ ${ARCHIVE_PER_PAGE} รายการ)`;
-
-      document.getElementById('archive-grid').innerHTML = slice.length
-        ? slice.map((item, idx) => buildCardHTML(archiveSection, item, startIdx + idx)).join('')
-        : '<p class="col-span-full text-center text-slate-400 py-10">ยังไม่มีข้อมูลในหมวดหมู่นี้</p>';
-
-      // ปุ่มเปลี่ยนหน้า (Pagination)
-      if (totalPages > 1) {
-        let btns = '';
-        for (let p = 1; p <= totalPages; p++) {
-          const active = p === archivePage
-            ? 'bg-[#0f294a] text-amber-300 border-amber-400 font-bold shadow'
-            : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50';
-          btns += `<button type="button" onclick="openArchiveView('${archiveSection}', ${p})" class="px-4 py-2 rounded-xl border text-sm font-display transition ${active}">หน้า ${p}</button>`;
-        }
-        document.getElementById('archive-pagination').innerHTML = btns;
-      } else {
-        document.getElementById('archive-pagination').innerHTML = '';
-      }
-    }
-
-    function renderSectionHome(sec, gridId, moreBtnId) {
-      const list = siteData[sec] || [];
-      const visible = list.slice(0, HOME_LIMIT);
-      const moreBtn = document.getElementById(moreBtnId);
-
-      if (list.length > HOME_LIMIT) {
-        moreBtn.classList.remove('hidden');
-        moreBtn.textContent = `ดูทั้งหมด (${list.length} รายการ) →`;
-      } else {
-        moreBtn.classList.add('hidden');
-      }
-
-      document.getElementById(gridId).innerHTML = visible.length
-        ? visible.map((item, idx) => buildCardHTML(sec, item, idx)).join('')
-        : '<p class="col-span-full text-center text-slate-400 text-sm py-6">ยังไม่มีข้อมูลในหมวดหมู่นี้</p>';
-    }
-
-    function renderAll() {
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(siteData)); } catch (e) {}
-      renderMenus();
-      const s = siteData.settings;
-      if (s.siteLogo) {
-        document.getElementById('site-logo-img').src = s.siteLogo;
-        document.getElementById('site-logo-img').classList.remove('hidden');
-        document.getElementById('site-logo-svg').classList.add('hidden');
-      }
-      document.getElementById('hero-title').textContent = s.heroTitle;
-      document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
-
-      const heroImgEl = document.getElementById('hero-img');
-      if (s.heroImg) { heroImgEl.src = s.heroImg; heroImgEl.classList.remove('hidden'); }
-
-      const chiefImgEl = document.getElementById('chief-img');
-      if (s.chiefImg) { chiefImgEl.src = s.chiefImg; chiefImgEl.classList.remove('hidden'); }
-
-      document.getElementById('chief-name').textContent = s.chiefName;
-      document.getElementById('chief-position').textContent = s.chiefPosition;
-      document.getElementById('chief-quote').textContent = s.chiefQuote;
-
-      const emptyMsg = '<p class="col-span-full text-center text-slate-400 text-sm py-6">ยังไม่มีข้อมูลในหมวดหมู่นี้</p>';
-
-      // ทีมบริหาร (กรอบทองเรืองแสง)
-      document.getElementById('executives-grid').innerHTML = siteData.executives.length ? siteData.executives.map((ex, i) => `
-        <div class="bg-white rounded-2xl p-3.5 text-center gold-glow-card relative">
-          <div class="admin-only absolute top-2 right-2 gap-1">
-            <button type="button" onclick="openItemModal('executives', ${i})" class="bg-amber-400 text-slate-900 p-1 rounded text-xs">✏️</button>
-            <button type="button" onclick="delItem('executives', ${i})" class="bg-red-500 text-white p-1 rounded text-xs">🗑️</button>
-          </div>
-          <img src="${ex.imageUrl || ''}" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full object-cover border-2 border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.3)] mb-2.5 bg-slate-100">
-          <h4 class="font-bold text-xs sm:text-sm text-[#0f294a] line-clamp-1">${ex.name}</h4>
-          <p class="text-[11px] sm:text-xs text-sky-700 font-medium mt-0.5 line-clamp-2">${ex.position}</p>
-          <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1 line-clamp-2">${ex.bio || ''}</p>
-        </div>
-      `).join('') : emptyMsg;
-
-      // แสดงหน้าหลักหมวดละ 6 การ์ด + ปุ่มดูทั้งหมด
-      renderSectionHome('units', 'units-grid', 'more-btn-units');
-      renderSectionHome('albums', 'albums-grid', 'more-btn-albums');
-      renderSectionHome('compliments', 'compliments-grid', 'more-btn-compliments');
-      renderSectionHome('congratulations', 'congratulations-grid', 'more-btn-congratulations');
-      renderSectionHome('news', 'news-grid', 'more-btn-news');
-    }
-
-    async function saveAllToSheet(silent) {
-      const btn = document.getElementById('btn-save-all');
-      if (btn) btn.textContent = '⏳ กำลังบันทึก...';
-      try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'saveAll',
-            password: sessionPassword,
-            data: siteData
-          })
-        });
-        const json = await res.json();
-        if (!silent) {
-          if (json.status === 'success') {
-            Swal.fire({ icon: 'success', title: 'บันทึกข้อมูลลง Google Sheets เรียบร้อย', timer: 1300, showConfirmButton: false });
-          } else {
-            Swal.fire('บันทึกไม่สำเร็จ', json.message, 'error');
-          }
-        }
-      } catch (e) {
-        if (!silent) Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถส่งข้อมูลไปที่ Google Sheets ได้', 'error');
-      } finally {
-        if (btn) btn.textContent = '💾 บันทึกทั้งหมดลงชีต';
-      }
-    }
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="th" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>กลุ่มการพยาบาล สถาบันบำราศนราดูร | BIDI Nursing Department</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Sarabun', sans-serif; background-color: #f8fafc; color: #1e293b; }
-    h1, h2, h3, h4, .font-display { font-family: 'Prompt', sans-serif; }
-    .admin-only { display: none; }
-    body.is-admin .admin-only { display: inline-flex; }
-    .admin-block { display: none; }
-    body.is-admin .admin-block { display: block; }
-    #initial-loader { transition: opacity 0.3s ease, visibility 0.3s ease; }
-    #initial-loader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
-
-    /* กรอบทองเรืองแสง (Glowing Gold Frame) */
-    .gold-glow-frame {
-      border: 2px solid #f59e0b;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.32), inset 0 0 8px rgba(251, 191, 36, 0.14);
-    }
-    .gold-glow-card {
-      border: 1.5px solid rgba(245, 158, 11, 0.65);
-      box-shadow: 0 4px 16px rgba(15, 41, 74, 0.06), 0 0 12px rgba(245, 158, 11, 0.18);
-      transition: all 0.25s ease;
-    }
-    .gold-glow-card:hover {
-      border-color: #fbbf24;
-      box-shadow: 0 10px 24px rgba(15, 41, 74, 0.12), 0 0 20px rgba(251, 191, 36, 0.42);
-      transform: translateY(-2px);
-    }
-    .gold-avatar-ring {
-      border: 4px solid #fbbf24;
-      box-shadow: 0 0 24px rgba(251, 191, 36, 0.55), 0 0 8px rgba(245, 158, 11, 0.4);
-    }
-  </style>
-</head>
-<body class="antialiased">
-
-  <!-- หน้าจอโหลดเริ่มต้น -->
-  <div id="initial-loader" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#0f294a] via-[#163a66] to-[#0284c7] flex flex-col items-center justify-center text-white px-4">
-    <div class="w-20 h-20 rounded-3xl bg-white/10 backdrop-blur-md gold-glow-frame flex items-center justify-center mb-5 animate-pulse">
-      <svg viewBox="0 0 100 100" class="w-14 h-14">
-        <circle cx="50" cy="50" r="46" fill="#0f294a"/>
-        <circle cx="50" cy="50" r="41" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
-        <path d="M50 22 L50 78 M32 50 L68 50" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="50" cy="50" r="10" fill="#0284c7"/>
-        <text x="50" y="90" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold" font-family="sans-serif">BIDI</text>
-      </svg>
-    </div>
-    <h2 class="font-display text-lg sm:text-xl font-bold tracking-wide text-center">กลุ่มการพยาบาล สถาบันบำราศนราดูร</h2>
-    <p class="text-amber-300 text-xs sm:text-sm mt-1">BIDI Nursing Department | กรมควบคุมโรค</p>
-  </div>
-
-  <!-- แถบเครื่องมือผู้ดูแลระบบ -->
-  <div class="admin-block bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-950 px-4 py-2.5 shadow-md border-b border-amber-500">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-display">
-      <div class="font-bold flex items-center gap-1.5">
-        <span class="bg-[#0f294a] text-amber-300 px-2 py-0.5 rounded text-[11px]">ADMIN</span>
-        <span>โหมดผู้ดูแลระบบ</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="openMenuEditor()" class="bg-sky-700 hover:bg-sky-800 text-white px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm">⚙️ แก้ไขชื่อ/ไอคอนเมนู</button>
-        <button type="button" onclick="saveAllToSheet(false)" id="btn-save-all" class="bg-[#0f294a] hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-medium shadow-sm">💾 บันทึกทั้งหมดลงชีต</button>
-        <button type="button" onclick="loadFromSheetJSONP(true)" class="bg-white hover:bg-slate-100 text-slate-900 px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm">🔄 ซิงค์ข้อมูลล่าสุด</button>
-        <button type="button" onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm">ออกจากระบบ</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ส่วนหัวเว็บไซต์ (กรอบทองเรืองแสง + เมนูชิดขวามือ) -->
-  <header class="bg-white border-b-2 border-amber-400/80 shadow-[0_4px_20px_rgba(245,158,11,0.12)]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
-      <div class="flex items-center justify-between gap-3">
-        <!-- โลโก้สถาบัน + ชื่อหน่วยงาน -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="relative shrink-0">
-            <button type="button" onclick="onLogoClick()" title="กลุ่มการพยาบาล สถาบันบำราศนราดูร" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-50 gold-glow-frame flex items-center justify-center overflow-hidden hover:scale-105 transition focus:outline-none">
-              <img id="site-logo-img" src="" alt="โลโก้สถาบันบำราศนราดูร" class="w-full h-full object-contain hidden">
-              <svg id="site-logo-svg" viewBox="0 0 100 100" class="w-9 h-9 sm:w-11 sm:h-11">
-                <circle cx="50" cy="50" r="46" fill="#0f294a"/>
-                <circle cx="50" cy="50" r="41" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
-                <path d="M50 22 L50 78 M32 50 L68 50" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-                <circle cx="50" cy="50" r="10" fill="#0284c7"/>
-                <text x="50" y="90" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold" font-family="sans-serif">BIDI</text>
-              </svg>
-            </button>
-            <button type="button" onclick="openSingleImg('siteLogo', 'เปลี่ยนโลโก้สถาบันบำราศนราดูร')" class="admin-only absolute -bottom-1 -right-1 w-6 h-6 bg-amber-400 hover:bg-amber-500 text-slate-900 rounded-full items-center justify-center shadow border border-white text-[11px]">📷</button>
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-base sm:text-xl lg:text-2xl font-bold text-[#0f294a] truncate leading-tight">กลุ่มการพยาบาล สถาบันบำราศนราดูร</h1>
-            <p class="text-[11px] sm:text-xs text-amber-700 font-semibold truncate mt-0.5">BIDI Nursing Department | กรมควบคุมโรค กระทรวงสาธารณสุข</p>
-          </div>
-        </div>
-
-        <!-- ปุ่มเปิดเมนู 3 ขีดบนสมาร์ทโฟน (ชิดขวามือ) -->
-        <button type="button" onclick="toggleMobileMenu()" aria-label="เปิดเมนูนำทาง" class="lg:hidden shrink-0 inline-flex items-center justify-center p-2.5 rounded-xl bg-sky-50 text-[#0f294a] border border-amber-400 hover:bg-sky-100 transition">
-          <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-
-        <!-- แถบเมนูนำทางบน PC (เรียงชิดขวามือ) -->
-        <nav id="desktop-nav" class="hidden lg:flex items-center justify-end gap-1 text-sm font-display font-medium"></nav>
-      </div>
-
-      <!-- เมนูดรอปดาวน์บนสมาร์ทโฟน (เรียงชิดขวามือ) -->
-      <div id="mobile-menu-panel" class="hidden lg:hidden mt-3 pt-3 border-t border-slate-100">
-        <nav id="mobile-nav" class="flex flex-col items-end gap-1.5 text-sm font-display font-medium"></nav>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== มุมมองหน้าหลัก (HOME VIEW) ==================== -->
-  <main id="main-home-view">
-    <!-- 1. แบนเนอร์หลัก (ลดขนาดหัวข้อลง + ขยายภาพขวามือให้ใหญ่ขึ้น + กรอบทองเรืองแสง) -->
-    <section id="home" class="bg-gradient-to-br from-[#0f294a] via-[#153963] to-[#0369a1] text-white py-10 sm:py-14 border-b-2 border-amber-400/70">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- ฝั่งซ้าย 6 คอลัมน์: ข้อความกระชับ ขนาดหัวข้อพอดีไม่ใหญ่เกินไป -->
-        <div class="lg:col-span-6 space-y-4">
-          <span class="inline-flex items-center gap-1.5 bg-amber-400/15 border border-amber-300/50 text-amber-200 text-xs font-display px-3.5 py-1 rounded-full shadow-[0_0_12px_rgba(251,191,36,0.25)]">
-            ✨ ศูนย์ความเป็นเลิศทางการพยาบาลโรคติดเชื้อและโรคอุบัติใหม่
-          </span>
-          <div class="flex items-start gap-2">
-            <h2 id="hero-title" class="text-xl sm:text-2xl lg:text-[26px] font-bold leading-snug text-white">
-              มุ่งมั่นสู่ความเป็นเลิศทางการพยาบาลโรคติดเชื้อระดับสากล
-            </h2>
-            <button type="button" onclick="editSetting('heroTitle', 'แก้ไขหัวข้อหน้าปก')" class="admin-only shrink-0 bg-amber-400 text-slate-900 p-1.5 rounded-lg text-xs shadow">✏️</button>
-          </div>
-          <div class="flex items-start gap-2">
-            <p id="hero-subtitle" class="text-sky-100 text-sm sm:text-base leading-relaxed">
-              ให้บริการพยาบาลผู้ป่วยโรคติดเชื้อ โรคอุบัติใหม่ และผู้ป่วยเฉพาะทางอย่างปลอดภัย ได้มาตรฐานวิชาชีพ พร้อมขับเคลื่อนนวัตกรรมและงานวิจัยทางการพยาบาล
-            </p>
-            <button type="button" onclick="editSetting('heroSubtitle', 'แก้ไขคำโปรยหน้าปก')" class="admin-only shrink-0 bg-amber-400 text-slate-900 p-1.5 rounded-lg text-xs shadow">✏️</button>
-          </div>
-          <div class="pt-2 flex flex-wrap gap-3">
-            <a href="#units" class="bg-gradient-to-r from-amber-400 to-yellow-300 text-[#0f294a] hover:brightness-105 font-display font-semibold px-5 py-2.5 rounded-xl shadow-[0_0_15px_rgba(251,191,36,0.4)] transition text-sm">
-              หน่วยงานในสังกัด
-            </a>
-            <a href="#albums" class="bg-white/10 hover:bg-white/20 border border-amber-300/40 text-white font-display font-medium px-5 py-2.5 rounded-xl transition text-sm">
-              ภาพกิจกรรมกลุ่มการพยาบาล
-            </a>
-          </div>
-        </div>
-
-        <!-- ฝั่งขวา 6 คอลัมน์: ขยายรูปภาพหน้าปกให้ใหญ่เต็มตาพร้อมกรอบทองเรืองแสง -->
-        <div class="lg:col-span-6">
-          <div class="relative rounded-2xl overflow-hidden gold-glow-frame bg-slate-800/70 aspect-[4/3] shadow-2xl">
-            <img id="hero-img" src="" alt="รูปหน้าปกกลุ่มการพยาบาล" class="w-full h-full object-cover hidden">
-            <button type="button" onclick="openSingleImg('heroImg', 'เปลี่ยนรูปหน้าปกเว็บไซต์')" class="admin-only absolute bottom-3 right-3 bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-semibold px-3.5 py-2 rounded-xl shadow text-xs items-center gap-1">
-              📷 เปลี่ยนรูปหน้าปก
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. ผู้บริหารและทีมบริหารกลุ่มการพยาบาล (ขยายรูปหัวหน้าพยาบาลให้ใหญ่ขึ้น + กรอบทองเรืองแสง) -->
-    <section id="executives" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-8">
-        <span class="text-amber-600 font-display font-semibold text-xs sm:text-sm uppercase tracking-wider">Nursing Leadership</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-[#0f294a] mt-1">ผู้บริหารและทีมบริหารกลุ่มการพยาบาล</h2>
-      </div>
-
-      <!-- การ์ดหัวหน้ากลุ่มการพยาบาล (ขยายวงกลมรูปโปรไฟล์เป็น w-44 h-44 sm:w-48 sm:h-48) -->
-      <div class="max-w-lg mx-auto bg-white rounded-3xl p-7 text-center gold-glow-frame relative">
-        <div class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto mb-5 bg-slate-100 rounded-full">
-          <img id="chief-img" src="" alt="หัวหน้ากลุ่มการพยาบาล" class="w-full h-full object-cover rounded-full gold-avatar-ring hidden">
-          <button type="button" onclick="openSingleImg('chiefImg', 'เปลี่ยนรูปหัวหน้ากลุ่มการพยาบาล')" class="admin-only absolute bottom-1 right-1 w-9 h-9 bg-amber-400 hover:bg-amber-500 text-slate-900 rounded-full items-center justify-center shadow border-2 border-white text-sm">📷</button>
-        </div>
-        <div class="flex items-center justify-center gap-1.5">
-          <h3 id="chief-name" class="text-xl font-bold text-[#0f294a]"></h3>
-          <button type="button" onclick="editSetting('chiefName', 'แก้ไขชื่อหัวหน้ากลุ่มการพยาบาล')" class="admin-only text-amber-600 text-xs">✏️</button>
-        </div>
-        <div class="flex items-center justify-center gap-1.5 mt-1">
-          <p id="chief-position" class="text-sm sm:text-base font-semibold text-sky-700"></p>
-          <button type="button" onclick="editSetting('chiefPosition', 'แก้ไขตำแหน่ง')" class="admin-only text-amber-600 text-xs">✏️</button>
-        </div>
-        <div class="flex items-center justify-center gap-1.5 mt-2.5">
-          <p id="chief-quote" class="text-xs sm:text-sm text-slate-500 italic"></p>
-          <button type="button" onclick="editSetting('chiefQuote', 'แก้ไขข้อความ')" class="admin-only text-amber-600 text-xs">✏️</button>
-        </div>
-      </div>
-
-      <!-- เส้นเชื่อมผังองค์กรสีทอง -->
-      <div class="w-0.5 h-8 bg-amber-400 mx-auto"></div>
-      <div class="max-w-4xl mx-auto border-t-2 border-amber-400/70 mb-6"></div>
-
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-base sm:text-lg font-bold text-[#0f294a]">คณะกรรมการบริหารกลุ่มการพยาบาล</h3>
-        <button type="button" onclick="openItemModal('executives')" class="admin-only bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-xl text-xs font-display font-medium shadow items-center gap-1">+ เพิ่มตำแหน่งทีมบริหาร</button>
-      </div>
-      <div id="executives-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
-    </section>
-
-    <!-- 3. หน่วยงานในสังกัด (แสดงสูงสุด 6 การ์ด + ปุ่มดูทั้งหมด) -->
-    <section id="units" class="py-12 bg-white border-y border-amber-300/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-[#0f294a]">หน่วยงานในสังกัดกลุ่มการพยาบาล</h2>
-            <p class="text-xs text-slate-500 mt-0.5">แสดงรายการล่าสุด 6 หน่วยงาน</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openItemModal('units')" class="admin-only bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-xl text-xs font-display font-medium shadow">+ เพิ่มหน่วยงาน</button>
-            <button type="button" id="more-btn-units" onclick="openArchiveView('units')" class="hidden bg-amber-50 hover:bg-amber-100 text-[#0f294a] border border-amber-400 px-4 py-2 rounded-xl text-xs font-display font-semibold shadow-sm transition">
-              ดูทั้งหมด →
-            </button>
-          </div>
-        </div>
-        <div id="units-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- 4. อัลบั้มภาพกิจกรรม (แสดงสูงสุด 6 การ์ด + ปุ่มดูทั้งหมด) -->
-    <section id="albums" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-[#0f294a]">อัลบั้มภาพกิจกรรมและวิชาการ</h2>
-          <p class="text-xs text-slate-500 mt-0.5">แสดงกิจกรรมล่าสุด 6 อัลบั้ม</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="openItemModal('albums')" class="admin-only bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-xl text-xs font-display font-medium shadow">+ สร้างอัลบั้มใหม่</button>
-          <button type="button" id="more-btn-albums" onclick="openArchiveView('albums')" class="hidden bg-amber-50 hover:bg-amber-100 text-[#0f294a] border border-amber-400 px-4 py-2 rounded-xl text-xs font-display font-semibold shadow-sm transition">
-            ดูทั้งหมด →
-          </button>
-        </div>
-      </div>
-      <div id="albums-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- 5. คำชมเชยบุคลากร (แสดง 6 การ์ดเท่าหมวดอื่น + ปรับรูปเป็นแนวตั้ง aspect-[3/4]) -->
-    <section id="compliments" class="py-12 bg-sky-50/70 border-y border-amber-300/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-[#0f294a]">คำชมเชยบุคลากร / เสียงจากผู้รับบริการ</h2>
-            <p class="text-xs text-slate-500 mt-0.5">แสดงคำชมเชยล่าสุด 6 รายการ</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openItemModal('compliments')" class="admin-only bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-xl text-xs font-display font-medium shadow">+ เพิ่มคำชมเชย</button>
-            <button type="button" id="more-btn-compliments" onclick="openArchiveView('compliments')" class="hidden bg-amber-50 hover:bg-amber-100 text-[#0f294a] border border-amber-400 px-4 py-2 rounded-xl text-xs font-display font-semibold shadow-sm transition">
-              ดูทั้งหมด →
-            </button>
-          </div>
-        </div>
-        <div id="compliments-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- 6. ร่วมแสดงความยินดี (แสดงสูงสุด 6 การ์ด + ปุ่มดูทั้งหมด) -->
-    <section id="congratulations" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-[#0f294a]">ร่วมแสดงความยินดีกับบุคลากร</h2>
-          <p class="text-xs text-slate-500 mt-0.5">แสดงรายการล่าสุด 6 รายการ</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="openItemModal('congratulations')" class="admin-only bg-amber-500 hover:bg-amber-600 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-display font-semibold shadow">+ เพิ่มความยินดี</button>
-          <button type="button" id="more-btn-congratulations" onclick="openArchiveView('congratulations')" class="hidden bg-amber-50 hover:bg-amber-100 text-[#0f294a] border border-amber-400 px-4 py-2 rounded-xl text-xs font-display font-semibold shadow-sm transition">
-            ดูทั้งหมด →
-          </button>
-        </div>
-      </div>
-      <div id="congratulations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- 7. ประกาศสำคัญ (แสดงสูงสุด 6 การ์ด + ปุ่มดูทั้งหมด) -->
-    <section id="news" class="py-12 bg-white border-t border-amber-300/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-[#0f294a]">ประกาศสำคัญและข่าวประชาสัมพันธ์</h2>
-            <p class="text-xs text-slate-500 mt-0.5">แสดงประกาศล่าสุด 6 รายการ</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openItemModal('news')" class="admin-only bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-2 rounded-xl text-xs font-display font-medium shadow">+ เพิ่มประกาศ</button>
-            <button type="button" id="more-btn-news" onclick="openArchiveView('news')" class="hidden bg-amber-50 hover:bg-amber-100 text-[#0f294a] border border-amber-400 px-4 py-2 rounded-xl text-xs font-display font-semibold shadow-sm transition">
-              ดูทั้งหมด →
-            </button>
-          </div>
-        </div>
-        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== มุมมองหน้ารวมเฉพาะหมวดหมู่ (18 การ์ดต่อหน้า + แบ่งหน้า) ==================== -->
-  <section id="archive-view" class="hidden py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[70vh]">
-    <div class="bg-white rounded-2xl p-5 sm:p-6 gold-glow-frame mb-8 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <button type="button" onclick="closeArchiveView()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display font-semibold text-sky-700 hover:text-[#0f294a] mb-2">
-          ← กลับหน้าหลัก
-        </button>
-        <h2 id="archive-title" class="text-xl sm:text-2xl font-bold text-[#0f294a]">รายการทั้งหมด</h2>
-        <p id="archive-subtitle" class="text-xs text-slate-500 mt-0.5">แสดง 18 รายการต่อหน้า</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" id="archive-add-btn" onclick="" class="admin-only bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl text-xs font-display font-medium shadow">
-          + เพิ่มรายการใหม่
-        </button>
-      </div>
-    </div>
-
-    <!-- กริดรายการ 18 การ์ดต่อหน้า -->
-    <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-    <!-- แถบเปลี่ยนหน้า (Pagination) -->
-    <div id="archive-pagination" class="mt-10 flex flex-wrap items-center justify-center gap-2"></div>
-  </section>
-
-  <!-- 8. Footer -->
-  <footer id="contact" class="bg-[#0f294a] text-slate-300 py-8 text-center md:text-left border-t-2 border-amber-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-      <div>
-        <h3 class="text-white font-display font-bold">กลุ่มการพยาบาล สถาบันบำราศนราดูร</h3>
-        <p class="text-xs text-slate-400 mt-1">เลขที่ 38 ถนนติวานนท์ ตำบลตลาดขวัญ อำเภอเมืองนนทบุรี จังหวัดนนทบุรี 11000 | โทร. 02-590-3402</p>
-      </div>
-      <p class="text-xs text-amber-300/90">© 2026 BIDI Nursing Department | กรมควบคุมโรค กระทรวงสาธารณสุข</p>
-    </div>
-  </footer>
-
-  <!-- ================= MODALS ================= -->
-  <div id="login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-xs w-full p-6 shadow-2xl gold-glow-frame">
-      <h3 class="text-lg font-bold text-[#0f294a] mb-1">เข้าสู่ระบบผู้ดูแล</h3>
-      <p class="text-xs text-slate-500 mb-4">กรุณาระบุรหัสผ่านสำหรับเจ้าหน้าที่ดูแลเว็บไซต์</p>
-      <input type="password" id="pass-input" placeholder="••••••" onkeydown="if(event.key==='Enter') loginAdmin()" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-center text-lg tracking-widest mb-4 focus:outline-none focus:ring-2 focus:ring-amber-500">
-      <div class="flex gap-2">
-        <button type="button" onclick="closeModal('login-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-sm">ยกเลิก</button>
-        <button type="button" onclick="loginAdmin()" id="btn-login" class="flex-1 py-2.5 rounded-xl bg-[#0f294a] text-white text-sm font-semibold">เข้าสู่ระบบ</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="menu-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 my-8 gold-glow-frame">
-      <h3 class="text-lg font-bold text-[#0f294a]">⚙️ ปรับแต่งไอคอนและชื่อเมนู</h3>
-      <div id="menu-editor-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
-      <div class="flex gap-2 pt-2">
-        <button type="button" onclick="closeModal('menu-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-sm">ยกเลิก</button>
-        <button type="button" onclick="saveMenuEditor()" class="flex-1 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-semibold">บันทึกเมนู</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="single-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 gold-glow-frame">
-      <h3 id="single-title" class="text-lg font-bold text-[#0f294a]">เปลี่ยนรูปภาพ</h3>
-      <div>
-        <label class="block text-xs font-semibold text-slate-700 mb-1">1. เลือกรูปจากเครื่อง / สมาร์ทโฟน</label>
-        <input type="file" id="single-file" accept="image/*" onchange="processFile(this, 'single-preview')" class="block w-full text-sm text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-700 border border-slate-300 rounded-xl p-1.5">
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-700 mb-1">2. หรือวางลิงก์ URL รูปภาพ</label>
-        <input type="text" id="single-url" placeholder="https://..." oninput="document.getElementById('single-preview').src=this.value" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs">
-      </div>
-      <div class="h-40 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden border">
-        <img id="single-preview" src="" alt="ตัวอย่างภาพ" class="max-h-full max-w-full object-contain">
-      </div>
-      <div class="flex gap-2">
-        <button type="button" onclick="closeModal('single-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-sm">ยกเลิก</button>
-        <button type="button" onclick="saveSingleImg()" id="btn-single-save" class="flex-1 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-semibold">อัปโหลดและบันทึก</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="item-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-3 my-8 gold-glow-frame">
-      <h3 id="item-title" class="text-lg font-bold text-[#0f294a]">จัดการข้อมูล</h3>
-      <div id="item-fields" class="space-y-2.5"></div>
-      <div>
-        <label class="block text-xs font-semibold mb-1">เลือกรูปภาพจากเครื่อง / สมาร์ทโฟน</label>
-        <input type="file" id="item-file" accept="image/*" onchange="processFile(this, 'item-preview')" class="block w-full text-sm text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-700 border border-slate-300 rounded-xl p-1.5">
-        <input type="text" id="item-url" placeholder="หรือวางลิงก์ URL รูปภาพ" oninput="document.getElementById('item-preview').src=this.value" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs mt-1.5">
-      </div>
-      <div class="h-36 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden border">
-        <img id="item-preview" src="" alt="ตัวอย่างภาพ" class="max-h-full max-w-full object-contain">
-      </div>
-      <div class="flex gap-2 pt-2">
-        <button type="button" onclick="closeModal('item-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-sm">ยกเลิก</button>
-        <button type="button" onclick="saveItem()" id="btn-item-save" class="flex-1 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-semibold">บันทึกข้อมูล</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="reader-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl my-8 gold-glow-frame">
-      <div class="bg-slate-900 max-h-[28rem] flex items-center justify-center">
-        <img id="r-img" src="" alt="" class="max-h-[28rem] w-auto object-contain">
-      </div>
-      <div class="p-6 space-y-2">
-        <span id="r-badge" class="inline-block bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold px-3 py-1 rounded-full"></span>
-        <h3 id="r-title" class="text-xl font-bold text-[#0f294a]"></h3>
-        <p id="r-meta" class="text-xs text-slate-500"></p>
-        <p id="r-body" class="text-sm text-slate-700 whitespace-pre-line pt-2 border-t"></p>
-        <div class="pt-3 text-right">
-          <button type="button" onclick="closeModal('reader-modal')" class="px-5 py-2 rounded-xl bg-[#0f294a] text-white text-sm">ปิดหน้าต่าง</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzzND8Kvi6-YsuCiQjrviN778yy-6Be2ANHot7YM11IZQMmKyqMgU5cw9-GGuchM6pA/exec';
-    const CACHE_KEY = 'bidi_nursing_cache_v3';
-    const HOME_LIMIT = 6;       // แสดงหน้าหลักสูงสุด 6 การ์ดต่อหมวด
-    const ARCHIVE_PER_PAGE = 18; // หน้ารวมเฉพาะแสดง 18 การ์ดต่อหน้า
-
-    let sessionPassword = '';
-    let isAdmin = false;
-    let pendingBase64 = null;
-    let curTarget = '';
-    let curSection = '';
-    let curIdx = -1;
-
-    // สถานะหน้ารวมเฉพาะ (Archive View)
-    let archiveSection = '';
-    let archivePage = 1;
-
-    const SECTION_TITLES = {
-      units: 'หน่วยงานในสังกัดกลุ่มการพยาบาล ทั้งหมด',
-      albums: 'อัลบั้มภาพกิจกรรมและวิชาการ ทั้งหมด',
-      compliments: 'คำชมเชยบุคลากร / เสียงจากผู้รับบริการ ทั้งหมด',
-      congratulations: 'ร่วมแสดงความยินดีกับบุคลากร ทั้งหมด',
-      news: 'ประกาศสำคัญและข่าวประชาสัมพันธ์ ทั้งหมด'
-    };
-
-    const DEFAULT_MENUS = [
-      { id: 'home', icon: '🏠', label: 'หน้าหลัก' },
-      { id: 'executives', icon: '👩‍⚕️', label: 'ทีมบริหาร' },
-      { id: 'units', icon: '🏥', label: 'หน่วยงาน' },
-      { id: 'albums', icon: '📸', label: 'กิจกรรม' },
-      { id: 'compliments', icon: '💐', label: 'คำชมเชย' },
-      { id: 'congratulations', icon: '🏆', label: 'แสดงความยินดี' },
-      { id: 'news', icon: '📢', label: 'ประกาศสำคัญ' },
-      { id: 'contact', icon: '📞', label: 'ติดต่อเรา' }
-    ];
-
-    let siteData = {
-      settings: {
-        siteLogo: '',
-        menusJson: JSON.stringify(DEFAULT_MENUS),
-        heroTitle: 'มุ่งมั่นสู่ความเป็นเลิศทางการพยาบาลโรคติดเชื้อระดับสากล',
-        heroSubtitle: 'ให้บริการพยาบาลผู้ป่วยโรคติดเชื้อ โรคอุบัติใหม่ และผู้ป่วยเฉพาะทางอย่างปลอดภัย ได้มาตรฐานวิชาชีพ พร้อมขับเคลื่อนนวัตกรรมและงานวิจัยทางการพยาบาล',
-        heroImg: '',
-        chiefImg: '',
-        chiefName: 'หัวหน้ากลุ่มการพยาบาล',
-        chiefPosition: 'พยาบาลวิชาชีพเชี่ยวชาญ (ด้านการพยาบาล)',
-        chiefQuote: ''
-      },
-      executives: [],
-      units: [],
-      albums: [],
-      compliments: [],
-      congratulations: [],
-      news: []
-    };
-
-    function hideInitialLoader() {
-      const loader = document.getElementById('initial-loader');
-      if (loader && !loader.classList.contains('fade-out')) {
-        loader.classList.add('fade-out');
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderMenus();
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (cached) {
-        try {
-          applyData(JSON.parse(cached));
-          hideInitialLoader();
-        } catch (e) {}
-      }
-      setTimeout(hideInitialLoader, 3500);
-      loadFromSheetJSONP(false);
-    });
-
-    function applyData(d) {
-      if (!d) return;
-      if (d.settings && Object.keys(d.settings).length > 0) siteData.settings = { ...siteData.settings, ...d.settings };
-      if (Array.isArray(d.executives)) siteData.executives = d.executives;
-      if (Array.isArray(d.units)) siteData.units = d.units;
-      if (Array.isArray(d.albums)) siteData.albums = d.albums;
-      if (Array.isArray(d.compliments)) siteData.compliments = d.compliments;
-      if (Array.isArray(d.congratulations)) siteData.congratulations = d.congratulations;
-      if (Array.isArray(d.news)) siteData.news = d.news;
+      if (!confirm('ยืนยันการลบรายการนี้?')) return;
+      siteData[sec].splice(idx, 1);
       renderAll();
-    }
-
-    function loadFromSheetJSONP(notify) {
-      const cbName = 'bidiJsonpCb_' + Date.now();
-      const script = document.createElement('script');
-
-      window[cbName] = function(json) {
-        delete window[cbName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-
-        if (json && json.status === 'success' && json.data) {
-          applyData(json.data);
-          try { localStorage.setItem(CACHE_KEY, JSON.stringify(siteData)); } catch (e) {}
-          hideInitialLoader();
-          if (notify) Swal.fire({ icon: 'success', title: 'ซิงค์ข้อมูลล่าสุดเรียบร้อย', timer: 1300, showConfirmButton: false });
-        } else {
-          hideInitialLoader();
-        }
-      };
-
-      script.onerror = function() {
-        delete window[cbName];
-        hideInitialLoader();
-        if (notify) Swal.fire('เชื่อมต่อไม่สำเร็จ', 'กรุณาตรวจสอบการ Deploy Apps Script', 'error');
-      };
-
-      script.src = GAS_URL + '?callback=' + cbName + '&t=' + Date.now();
-      document.body.appendChild(script);
-    }
-
-    function toggleMobileMenu() {
-      const panel = document.getElementById('mobile-menu-panel');
-      const isHidden = panel.classList.contains('hidden');
-      panel.classList.toggle('hidden');
-      document.getElementById('icon-hamburger').classList.toggle('hidden', isHidden);
-      document.getElementById('icon-close').classList.toggle('hidden', !isHidden);
-    }
-
-    function onLogoClick() {
-      if (!isAdmin) {
-        document.getElementById('pass-input').value = '';
-        openModal('login-modal');
-        setTimeout(() => document.getElementById('pass-input').focus(), 100);
-      } else {
-        openSingleImg('siteLogo', 'เปลี่ยนโลโก้สถาบันบำราศนราดูร');
-      }
-    }
-
-    async function loginAdmin() {
-      const pass = document.getElementById('pass-input').value.trim();
-      if (!pass) return;
-      const btn = document.getElementById('btn-login');
-      btn.disabled = true; btn.textContent = 'กำลังตรวจสอบ...';
-
-      try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'verifyAdmin', password: pass })
-        });
-        const data = await res.json();
-        if (data.status === 'success') {
-          sessionPassword = pass;
-          isAdmin = true;
-          document.body.classList.add('is-admin');
-          closeModal('login-modal');
-          renderAll();
-          Swal.fire({ icon: 'success', title: 'เข้าสู่โหมดผู้ดูแลระบบ', timer: 1200, showConfirmButton: false });
-        } else {
-          Swal.fire('รหัสผ่านไม่ถูกต้อง', 'กรุณาลองใหม่อีกครั้ง', 'error');
-        }
-      } catch (e) {
-        Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ตรวจสอบสิทธิ์ได้', 'error');
-      } finally {
-        btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ';
-      }
-    }
-
-    function logoutAdmin() {
-      isAdmin = false;
-      sessionPassword = '';
-      document.body.classList.remove('is-admin');
-      renderAll();
-    }
-
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-      pendingBase64 = null;
-    }
-
-    function getMenus() {
-      try {
-        const parsed = JSON.parse(siteData.settings.menusJson);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch (e) {}
-      return DEFAULT_MENUS;
-    }
-
-    function openMenuEditor() {
-      const menus = getMenus();
-      document.getElementById('menu-editor-list').innerHTML = menus.map((m, idx) => `
-        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
-          <input type="text" id="menu-icon-${idx}" value="${m.icon}" class="w-14 text-center border rounded-lg py-1.5 text-base">
-          <input type="text" id="menu-label-${idx}" value="${m.label}" class="flex-1 border rounded-lg px-3 py-1.5 text-sm">
-        </div>
-      `).join('');
-      openModal('menu-modal');
-    }
-
-    function saveMenuEditor() {
-      const menus = getMenus();
-      const updated = menus.map((m, idx) => ({
-        id: m.id,
-        icon: document.getElementById('menu-icon-' + idx).value.trim() || m.icon,
-        label: document.getElementById('menu-label-' + idx).value.trim() || m.label
-      }));
-      siteData.settings.menusJson = JSON.stringify(updated);
-      renderMenus();
-      closeModal('menu-modal');
+      if (archiveSection) renderArchivePage();
       saveAllToSheet(true);
     }
 
-    function renderMenus() {
-      const menus = getMenus();
-      document.getElementById('desktop-nav').innerHTML = menus.map(m => `
-        <a href="#${m.id}" onclick="closeArchiveView()" class="px-2.5 py-1.5 rounded-lg text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition whitespace-nowrap flex items-center gap-1">
-          <span>${m.icon}</span><span>${m.label}</span>
-        </a>
-      `).join('');
-
-      document.getElementById('mobile-nav').innerHTML = menus.map(m => `
-        <a href="#${m.id}" onclick="closeArchiveView(); toggleMobileMenu();" class="w-full text-right px-3 py-2 rounded-xl text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition flex items-center justify-end gap-2">
-          <span>${m.label}</span><span>${m.icon}</span>
-        </a>
-      `).join('');
-    }
-
-    function processFile(input, previewId) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          let w = img.width, h = img.height;
-          if (w > 900) { h = Math.round(h * 900 / w); w = 900; }
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          pendingBase64 = canvas.toDataURL('image/jpeg', 0.78);
-          document.getElementById(previewId).src = pendingBase64;
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function uploadBase64ToDrive(base64Str) {
-      const res = await fetch(GAS_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'uploadImage',
-          password: sessionPassword,
-          base64: base64Str,
-          fileName: 'bidi_' + Date.now() + '.jpg'
-        })
-      });
-      const json = await res.json();
-      if (json.status === 'success' && json.url) return json.url;
-      throw new Error(json.message || 'Upload failed');
-    }
-
-    function openSingleImg(target, title) {
-      curTarget = target; pendingBase64 = null;
-      document.getElementById('single-title').textContent = title;
-      document.getElementById('single-file').value = '';
-      document.getElementById('single-url').value = siteData.settings[target] || '';
-      document.getElementById('single-preview').src = siteData.settings[target] || '';
-      openModal('single-modal');
-    }
-
-    async function saveSingleImg() {
-      const btn = document.getElementById('btn-single-save');
-      btn.disabled = true; btn.textContent = '⏳ กำลังอัปโหลดขึ้น Drive...';
-      try {
-        let finalUrl = document.getElementById('single-url').value.trim();
-        if (pendingBase64) finalUrl = await uploadBase64ToDrive(pendingBase64);
-        siteData.settings[curTarget] = finalUrl;
-        renderAll();
-        closeModal('single-modal');
-        await saveAllToSheet(true);
-        Swal.fire({ icon: 'success', title: 'อัปเดตรูปภาพเรียบร้อย', timer: 1200, showConfirmButton: false });
-      } catch (err) {
-        Swal.fire('อัปโหลดรูปไม่สำเร็จ', err.message, 'error');
-      } finally {
-        btn.disabled = false; btn.textContent = 'อัปโหลดและบันทึก';
+    function openReaderByIndex(sec, idx) {
+      const item = (siteData[sec] || [])[idx];
+      if (!item) return;
+      let badge = '', title = '', meta = '', body = '', img = '';
+      if (sec === 'units') {
+        badge = item.category; title = item.name;
+        meta = 'หัวหน้าหน่วยงาน: ' + item.headName + ' | โทร: ' + item.phone;
+        body = item.description; img = item.imageUrl;
+      } else if (sec === 'albums') {
+        badge = item.category; title = item.title;
+        meta = item.date; body = item.description; img = item.coverUrl;
+      } else if (sec === 'compliments') {
+        badge = item.badge; title = item.staffOrUnit;
+        meta = 'โดย: ' + item.sender + ' | ' + item.date;
+        body = item.message; img = item.imageUrl;
+      } else if (sec === 'congratulations') {
+        badge = item.awardType; title = item.title;
+        meta = item.personName + ' | ' + item.date;
+        body = item.detail; img = item.imageUrl;
+      } else if (sec === 'news') {
+        badge = item.type; title = item.title;
+        meta = item.date; body = item.detail; img = item.imageUrl;
       }
-    }
 
-    function editSetting(key, label) {
-      Swal.fire({
-        title: label,
-        input: 'textarea',
-        inputValue: siteData.settings[key] || '',
-        showCancelButton: true,
-        confirmButtonText: 'บันทึก',
-        cancelButtonText: 'ยกเลิก'
-      }).then(result => {
-        if (result.isConfirmed && result.value.trim() !== '') {
-          siteData.settings[key] = result.value.trim();
-          renderAll();
-          saveAllToSheet(true);
-        }
-      });
-    }
-
-    const FIELDS = {
-      executives: [{ k: 'name', l: 'ชื่อ-สกุล' }, { k: 'position', l: 'ตำแหน่ง' }, { k: 'bio', l: 'หน้าที่รับผิดชอบ' }],
-      units: [{ k: 'name', l: 'ชื่อหน่วยงาน' }, { k: 'category', l: 'กลุ่มงาน' }, { k: 'headName', l: 'หัวหน้าหน่วยงาน' }, { k: 'phone', l: 'เบอร์โทร' }, { k: 'description', l: 'รายละเอียด', ta: true }],
-      albums: [{ k: 'title', l: 'ชื่ออัลบั้ม' }, { k: 'category', l: 'หมวดหมู่' }, { k: 'date', l: 'วันที่' }, { k: 'description', l: 'รายละเอียด', ta: true }],
-      compliments: [{ k: 'staffOrUnit', l: 'บุคลากร/หน่วยงาน' }, { k: 'badge', l: 'ป้ายเกียรติยศ' }, { k: 'message', l: 'คำชมเชย', ta: true }, { k: 'sender', l: 'ผู้มอบคำชม' }, { k: 'date', l: 'วันที่' }],
-      congratulations: [{ k: 'personName', l: 'ชื่อผู้ได้รับรางวัล/เลื่อนตำแหน่ง' }, { k: 'awardType', l: 'ประเภท' }, { k: 'title', l: 'หัวข้อ' }, { k: 'detail', l: 'รายละเอียด', ta: true }, { k: 'date', l: 'วันที่' }],
-      news: [{ k: 'type', l: 'ประเภทประกาศ' }, { k: 'title', l: 'หัวข้อ' }, { k: 'summary', l: 'ข้อความย่อ' }, { k: 'detail', l: 'รายละเอียดทั้งหมด', ta: true }, { k: 'date', l: 'วันที่' }]
-    };
-
-    function openItemModal(sec, idx = -1) {
-      curSection = sec; curIdx = idx; pendingBase64 = null;
-      document.getElementById('item-file').value = '';
-      const item = idx >= 0 ? siteData[sec][idx] : {};
-      const imgKey = sec === 'albums' ? 'coverUrl' : 'imageUrl';
-      document.getElementById('item-url').value = item[imgKey] || '';
-      document.getElementById('item-preview').src = item[imgKey] || '';
-
-      document.getElementById('item-fields').innerHTML = FIELDS[sec].map(f => `
-        <div>
-          <label class="block text-xs font-semibold mb-1">${f.l}</label>
-          ${f.ta ? `<textarea id="f-${f.k}" rows="2" class="w-full border rounded-xl px-3 py-1.5 text-sm">${item[f.k] || ''}</textarea>`
-                 : `<input type="text" id="f-${f.k}" value="${(item[f.k] || '').replace(/"/g, '&quot;')}" class="w-full border rounded-xl px-3 py-1.5 text-sm">`}
-        </div>
-      `).join('');
-      openModal('item-modal');
-    }
-
-    async function saveItem() {
-      const btn = document.getElementById('btn-item-save');
-      btn.disabled = true; btn.textContent = '⏳ กำลังบันทึก...';
-      try {
-        let finalImgUrl = document.getElementById('item-url').value.trim();
-        if (pendingBase64) finalImgUrl = await uploadBase64ToDrive(pendingBase64);
-        const obj = curIdx >= 0 ? { ...siteData[curSection][curIdx] } : { id: curSection + '_' + Date.now() };
-        FIELDS[curSection].forEach(f => { obj[f.k] = document.getElementById('f-' + f.k).value.trim(); });
-        const imgKey = curSection === 'albums' ? 'coverUrl' : 'imageUrl';
-        obj[imgKey] = finalImgUrl;
-
-        if (curIdx >= 0) siteData[curSection][curIdx] = obj;
-        else siteData[curSection].unshift(obj);
-
-        renderAll();
-        if (archiveSection) renderArchivePage();
-        closeModal('item-modal');
-        await saveAllToSheet(true);
-        Swal.fire({ icon: 'success', title: 'บันทึกข้อมูลเรียบร้อย', timer: 1200, showConfirmButton: false });
-      } catch (err) {
-        Swal.fire('บันทึกไม่สำเร็จ', err.message, 'error');
-      } finally {
-        btn.disabled = false; btn.textContent = 'บันทึกข้อมูล';
-      }
-    }
-
-    function delItem(sec, idx) {
-      Swal.fire({
-        title: 'ยืนยันการลบรายการนี้?',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#dc2626',
-        confirmButtonText: 'ลบรายการ',
-        cancelButtonText: 'ยกเลิก'
-      }).then(res => {
-        if (res.isConfirmed) {
-          siteData[sec].splice(idx, 1);
-          renderAll();
-          if (archiveSection) renderArchivePage();
-          saveAllToSheet(true);
-        }
-      });
-    }
-
-    function openReader(badge, title, meta, body, img) {
-      document.getElementById('r-badge').textContent = badge;
-      document.getElementById('r-title').textContent = title;
-      document.getElementById('r-meta').textContent = meta;
-      document.getElementById('r-body').textContent = body;
+      document.getElementById('r-badge').textContent = badge || '';
+      document.getElementById('r-title').textContent = title || '';
+      document.getElementById('r-meta').textContent = meta || '';
+      document.getElementById('r-body').textContent = body || '';
       const rImg = document.getElementById('r-img');
       if (img) { rImg.src = img; rImg.classList.remove('hidden'); }
       else { rImg.classList.add('hidden'); }
       openModal('reader-modal');
     }
 
-    // สร้าง HTML การ์ดแต่ละหมวดหมู่ (ใช้ร่วมกันทั้งหน้าหลัก 6 การ์ด และหน้ารวม 18 การ์ด)
     function buildCardHTML(sec, item, realIndex) {
       if (sec === 'units') {
         return `
           <div class="bg-slate-50 rounded-2xl overflow-hidden gold-glow-card flex flex-col">
             <div class="relative h-44 bg-slate-200">
-              <img src="${item.imageUrl || ''}" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-[#0f294a]/90 border border-amber-400/60 text-amber-200 text-xs px-2.5 py-1 rounded-lg">${item.category}</span>
+              <img src="${escAttr(item.imageUrl)}" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-[#0f294a]/90 border border-amber-400/60 text-amber-200 text-xs px-2.5 py-1 rounded-lg">${escAttr(item.category)}</span>
               <div class="admin-only absolute top-3 right-3 gap-1">
                 <button type="button" onclick="openItemModal('units', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
                 <button type="button" onclick="delItem('units', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
               </div>
             </div>
             <div class="p-5 flex-1 flex flex-col">
-              <h3 class="font-bold text-base text-[#0f294a]">${item.name}</h3>
-              <p class="text-xs text-sky-700 mt-1">หัวหน้าหน่วยงาน: ${item.headName} | โทร: ${item.phone}</p>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${item.description}</p>
-              <button type="button" onclick='openReader(${JSON.stringify(item.category)}, ${JSON.stringify(item.name)}, ${JSON.stringify("หัวหน้า: " + item.headName + " | โทร: " + item.phone)}, ${JSON.stringify(item.description)}, ${JSON.stringify(item.imageUrl || "")})' class="mt-3 text-amber-700 hover:text-amber-900 text-xs font-semibold text-left">อ่านรายละเอียด →</button>
+              <h3 class="font-bold text-base text-[#0f294a]">${escAttr(item.name)}</h3>
+              <p class="text-xs text-sky-700 mt-1">หัวหน้าหน่วยงาน: ${escAttr(item.headName)} | โทร: ${escAttr(item.phone)}</p>
+              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${escAttr(item.description)}</p>
+              <button type="button" onclick="openReaderByIndex('units', ${realIndex})" class="mt-3 text-amber-700 hover:text-amber-900 text-xs font-semibold text-left">อ่านรายละเอียด →</button>
             </div>
           </div>`;
       }
@@ -1873,40 +800,39 @@
       if (sec === 'albums') {
         return `
           <div class="bg-white rounded-2xl overflow-hidden gold-glow-card flex flex-col">
-            <div class="relative h-48 bg-slate-200 cursor-pointer" onclick='openReader(${JSON.stringify(item.category)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.date)}, ${JSON.stringify(item.description)}, ${JSON.stringify(item.coverUrl || "")})'>
-              <img src="${item.coverUrl || ''}" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-[#0f294a]/90 border border-amber-400/60 text-amber-200 text-xs px-2.5 py-1 rounded-lg">${item.category}</span>
+            <div class="relative h-48 bg-slate-200 cursor-pointer" onclick="openReaderByIndex('albums', ${realIndex})">
+              <img src="${escAttr(item.coverUrl)}" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-[#0f294a]/90 border border-amber-400/60 text-amber-200 text-xs px-2.5 py-1 rounded-lg">${escAttr(item.category)}</span>
               <div class="admin-only absolute top-3 right-3 gap-1" onclick="event.stopPropagation()">
                 <button type="button" onclick="openItemModal('albums', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
                 <button type="button" onclick="delItem('albums', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
               </div>
             </div>
             <div class="p-5 flex-1 flex flex-col">
-              <p class="text-xs text-slate-400">${item.date}</p>
-              <h3 class="font-bold text-base text-[#0f294a] mt-1 line-clamp-2">${item.title}</h3>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${item.description}</p>
+              <p class="text-xs text-slate-400">${escAttr(item.date)}</p>
+              <h3 class="font-bold text-base text-[#0f294a] mt-1 line-clamp-2">${escAttr(item.title)}</h3>
+              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${escAttr(item.description)}</p>
             </div>
           </div>`;
       }
 
       if (sec === 'compliments') {
-        // ปรับภาพหมวดคำชมเชยบุคลากรเป็นสัดส่วนแนวตั้ง aspect-[3/4]
         return `
           <div class="bg-white rounded-2xl overflow-hidden gold-glow-card flex flex-col">
-            <div class="relative aspect-[3/4] bg-slate-100 cursor-pointer" onclick='openReader(${JSON.stringify(item.badge)}, ${JSON.stringify(item.staffOrUnit)}, ${JSON.stringify("โดย: " + item.sender + " | " + item.date)}, ${JSON.stringify(item.message)}, ${JSON.stringify(item.imageUrl || "")})'>
-              <img src="${item.imageUrl || ''}" class="w-full h-full object-cover object-top">
-              <span class="absolute top-3 left-3 bg-emerald-700/95 border border-amber-300/70 text-white text-xs px-2.5 py-1 rounded-full shadow">${item.badge}</span>
+            <div class="relative aspect-[3/4] bg-slate-100 cursor-pointer" onclick="openReaderByIndex('compliments', ${realIndex})">
+              <img src="${escAttr(item.imageUrl)}" class="w-full h-full object-cover object-top">
+              <span class="absolute top-3 left-3 bg-emerald-700/95 border border-amber-300/70 text-white text-xs px-2.5 py-1 rounded-full shadow">${escAttr(item.badge)}</span>
               <div class="admin-only absolute top-3 right-3 gap-1" onclick="event.stopPropagation()">
                 <button type="button" onclick="openItemModal('compliments', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
                 <button type="button" onclick="delItem('compliments', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
               </div>
             </div>
             <div class="p-5 flex-1 flex flex-col">
-              <h3 class="font-bold text-base text-[#0f294a]">${item.staffOrUnit}</h3>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 italic flex-1">"${item.message}"</p>
+              <h3 class="font-bold text-base text-[#0f294a]">${escAttr(item.staffOrUnit)}</h3>
+              <p class="text-sm text-slate-600 mt-2 line-clamp-2 italic flex-1">"${escAttr(item.message)}"</p>
               <div class="mt-3 pt-3 border-t flex justify-between text-xs text-slate-500">
-                <span>โดย: ${item.sender}</span>
-                <button type="button" onclick='openReader(${JSON.stringify(item.badge)}, ${JSON.stringify(item.staffOrUnit)}, ${JSON.stringify("โดย: " + item.sender + " | " + item.date)}, ${JSON.stringify(item.message)}, ${JSON.stringify(item.imageUrl || "")})' class="text-amber-700 font-semibold">อ่านทั้งหมด →</button>
+                <span>โดย: ${escAttr(item.sender)}</span>
+                <button type="button" onclick="openReaderByIndex('compliments', ${realIndex})" class="text-amber-700 font-semibold">อ่านทั้งหมด →</button>
               </div>
             </div>
           </div>`;
@@ -1916,18 +842,18 @@
         return `
           <div class="bg-white rounded-2xl overflow-hidden gold-glow-card flex flex-col">
             <div class="relative h-48 bg-amber-50">
-              <img src="${item.imageUrl || ''}" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-semibold text-xs px-2.5 py-1 rounded-full shadow">${item.awardType}</span>
+              <img src="${escAttr(item.imageUrl)}" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-semibold text-xs px-2.5 py-1 rounded-full shadow">${escAttr(item.awardType)}</span>
               <div class="admin-only absolute top-3 right-3 gap-1">
                 <button type="button" onclick="openItemModal('congratulations', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
                 <button type="button" onclick="delItem('congratulations', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
               </div>
             </div>
             <div class="p-5 flex-1 flex flex-col">
-              <p class="text-xs text-amber-700 font-semibold">${item.personName}</p>
-              <h3 class="font-bold text-base text-[#0f294a] mt-1 line-clamp-2">${item.title}</h3>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${item.detail}</p>
-              <button type="button" onclick='openReader(${JSON.stringify(item.awardType)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.personName + " | " + item.date)}, ${JSON.stringify(item.detail)}, ${JSON.stringify(item.imageUrl || "")})' class="mt-3 text-amber-700 text-xs font-semibold text-left">อ่านรายละเอียด →</button>
+              <p class="text-xs text-amber-700 font-semibold">${escAttr(item.personName)}</p>
+              <h3 class="font-bold text-base text-[#0f294a] mt-1 line-clamp-2">${escAttr(item.title)}</h3>
+              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${escAttr(item.detail)}</p>
+              <button type="button" onclick="openReaderByIndex('congratulations', ${realIndex})" class="mt-3 text-amber-700 text-xs font-semibold text-left">อ่านรายละเอียด →</button>
             </div>
           </div>`;
       }
@@ -1936,25 +862,24 @@
         return `
           <div class="bg-slate-50 rounded-2xl overflow-hidden gold-glow-card flex flex-col">
             <div class="relative h-44 bg-slate-200">
-              <img src="${item.imageUrl || ''}" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 bg-red-600 border border-amber-300/60 text-white text-xs px-2.5 py-1 rounded-lg">${item.type}</span>
+              <img src="${escAttr(item.imageUrl)}" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-red-600 border border-amber-300/60 text-white text-xs px-2.5 py-1 rounded-lg">${escAttr(item.type)}</span>
               <div class="admin-only absolute top-3 right-3 gap-1">
                 <button type="button" onclick="openItemModal('news', ${realIndex})" class="bg-amber-400 text-slate-900 px-2 py-1 rounded-lg text-xs font-semibold">แก้ไข</button>
                 <button type="button" onclick="delItem('news', ${realIndex})" class="bg-red-600 text-white px-2 py-1 rounded-lg text-xs">ลบ</button>
               </div>
             </div>
             <div class="p-5 flex-1 flex flex-col">
-              <p class="text-xs text-slate-400">${item.date}</p>
-              <h3 class="font-bold text-base text-[#0f294a] mt-1 line-clamp-2">${item.title}</h3>
-              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${item.summary}</p>
-              <button type="button" onclick='openReader(${JSON.stringify(item.type)}, ${JSON.stringify(item.title)}, ${JSON.stringify(item.date)}, ${JSON.stringify(item.detail)}, ${JSON.stringify(item.imageUrl || "")})' class="mt-3 text-amber-700 text-xs font-semibold text-left">อ่านประกาศฉบับเต็ม →</button>
+              <p class="text-xs text-slate-400">${escAttr(item.date)}</p>
+              <h3 class="font-bold text-base text-[#0f294a] mt-1 line-clamp-2">${escAttr(item.title)}</h3>
+              <p class="text-sm text-slate-600 mt-2 line-clamp-2 flex-1">${escAttr(item.summary)}</p>
+              <button type="button" onclick="openReaderByIndex('news', ${realIndex})" class="mt-3 text-amber-700 text-xs font-semibold text-left">อ่านประกาศฉบับเต็ม →</button>
             </div>
           </div>`;
       }
       return '';
     }
 
-    // เปิดหน้ารวมเฉพาะหมวดหมู่ (18 การ์ดต่อหน้า + แบ่งหน้า)
     function openArchiveView(sec, page = 1) {
       archiveSection = sec;
       archivePage = page;
@@ -1981,8 +906,7 @@
       if (archivePage > totalPages) archivePage = totalPages;
 
       const startIdx = (archivePage - 1) * ARCHIVE_PER_PAGE;
-      const endIdx = startIdx + ARCHIVE_PER_PAGE;
-      const slice = list.slice(startIdx, endIdx);
+      const slice = list.slice(startIdx, startIdx + ARCHIVE_PER_PAGE);
 
       document.getElementById('archive-subtitle').textContent =
         `ทั้งหมด ${totalItems} รายการ (หน้า ${archivePage} จาก ${totalPages} | แสดงหน้าละ ${ARCHIVE_PER_PAGE} รายการ)`;
@@ -1991,7 +915,6 @@
         ? slice.map((item, idx) => buildCardHTML(archiveSection, item, startIdx + idx)).join('')
         : '<p class="col-span-full text-center text-slate-400 py-10">ยังไม่มีข้อมูลในหมวดหมู่นี้</p>';
 
-      // ปุ่มเปลี่ยนหน้า (Pagination)
       if (totalPages > 1) {
         let btns = '';
         for (let p = 1; p <= totalPages; p++) {
@@ -2011,16 +934,21 @@
       const visible = list.slice(0, HOME_LIMIT);
       const moreBtn = document.getElementById(moreBtnId);
 
-      if (list.length > HOME_LIMIT) {
-        moreBtn.classList.remove('hidden');
-        moreBtn.textContent = `ดูทั้งหมด (${list.length} รายการ) →`;
-      } else {
-        moreBtn.classList.add('hidden');
+      if (moreBtn) {
+        if (list.length > HOME_LIMIT) {
+          moreBtn.classList.remove('hidden');
+          moreBtn.textContent = `ดูทั้งหมด (${list.length} รายการ) →`;
+        } else {
+          moreBtn.classList.add('hidden');
+        }
       }
 
-      document.getElementById(gridId).innerHTML = visible.length
-        ? visible.map((item, idx) => buildCardHTML(sec, item, idx)).join('')
-        : '<p class="col-span-full text-center text-slate-400 text-sm py-6">ยังไม่มีข้อมูลในหมวดหมู่นี้</p>';
+      const gridEl = document.getElementById(gridId);
+      if (gridEl) {
+        gridEl.innerHTML = visible.length
+          ? visible.map((item, idx) => buildCardHTML(sec, item, idx)).join('')
+          : '<p class="col-span-full text-center text-slate-400 text-sm py-6">ยังไม่มีข้อมูลในหมวดหมู่นี้</p>';
+      }
     }
 
     function renderAll() {
@@ -2032,8 +960,8 @@
         document.getElementById('site-logo-img').classList.remove('hidden');
         document.getElementById('site-logo-svg').classList.add('hidden');
       }
-      document.getElementById('hero-title').textContent = s.heroTitle;
-      document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+      document.getElementById('hero-title').textContent = s.heroTitle || '';
+      document.getElementById('hero-subtitle').textContent = s.heroSubtitle || '';
 
       const heroImgEl = document.getElementById('hero-img');
       if (s.heroImg) { heroImgEl.src = s.heroImg; heroImgEl.classList.remove('hidden'); }
@@ -2041,27 +969,25 @@
       const chiefImgEl = document.getElementById('chief-img');
       if (s.chiefImg) { chiefImgEl.src = s.chiefImg; chiefImgEl.classList.remove('hidden'); }
 
-      document.getElementById('chief-name').textContent = s.chiefName;
-      document.getElementById('chief-position').textContent = s.chiefPosition;
-      document.getElementById('chief-quote').textContent = s.chiefQuote;
+      document.getElementById('chief-name').textContent = s.chiefName || '';
+      document.getElementById('chief-position').textContent = s.chiefPosition || '';
+      document.getElementById('chief-quote').textContent = s.chiefQuote || '';
 
       const emptyMsg = '<p class="col-span-full text-center text-slate-400 text-sm py-6">ยังไม่มีข้อมูลในหมวดหมู่นี้</p>';
 
-      // ทีมบริหาร (กรอบทองเรืองแสง)
       document.getElementById('executives-grid').innerHTML = siteData.executives.length ? siteData.executives.map((ex, i) => `
         <div class="bg-white rounded-2xl p-3.5 text-center gold-glow-card relative">
           <div class="admin-only absolute top-2 right-2 gap-1">
             <button type="button" onclick="openItemModal('executives', ${i})" class="bg-amber-400 text-slate-900 p-1 rounded text-xs">✏️</button>
             <button type="button" onclick="delItem('executives', ${i})" class="bg-red-500 text-white p-1 rounded text-xs">🗑️</button>
           </div>
-          <img src="${ex.imageUrl || ''}" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full object-cover border-2 border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.3)] mb-2.5 bg-slate-100">
-          <h4 class="font-bold text-xs sm:text-sm text-[#0f294a] line-clamp-1">${ex.name}</h4>
-          <p class="text-[11px] sm:text-xs text-sky-700 font-medium mt-0.5 line-clamp-2">${ex.position}</p>
-          <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1 line-clamp-2">${ex.bio || ''}</p>
+          <img src="${escAttr(ex.imageUrl)}" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full object-cover border-2 border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.3)] mb-2.5 bg-slate-100">
+          <h4 class="font-bold text-xs sm:text-sm text-[#0f294a] line-clamp-1">${escAttr(ex.name)}</h4>
+          <p class="text-[11px] sm:text-xs text-sky-700 font-medium mt-0.5 line-clamp-2">${escAttr(ex.position)}</p>
+          <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1 line-clamp-2">${escAttr(ex.bio)}</p>
         </div>
       `).join('') : emptyMsg;
 
-      // แสดงหน้าหลักหมวดละ 6 การ์ด + ปุ่มดูทั้งหมด
       renderSectionHome('units', 'units-grid', 'more-btn-units');
       renderSectionHome('albums', 'albums-grid', 'more-btn-albums');
       renderSectionHome('compliments', 'compliments-grid', 'more-btn-compliments');
@@ -2084,14 +1010,10 @@
         });
         const json = await res.json();
         if (!silent) {
-          if (json.status === 'success') {
-            Swal.fire({ icon: 'success', title: 'บันทึกข้อมูลลง Google Sheets เรียบร้อย', timer: 1300, showConfirmButton: false });
-          } else {
-            Swal.fire('บันทึกไม่สำเร็จ', json.message, 'error');
-          }
+          alert(json.status === 'success' ? 'บันทึกข้อมูลลง Google Sheets เรียบร้อยแล้ว!' : 'บันทึกไม่สำเร็จ: ' + json.message);
         }
       } catch (e) {
-        if (!silent) Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถส่งข้อมูลไปที่ Google Sheets ได้', 'error');
+        if (!silent) alert('ไม่สามารถส่งข้อมูลไปที่ Google Sheets ได้');
       } finally {
         if (btn) btn.textContent = '💾 บันทึกทั้งหมดลงชีต';
       }
