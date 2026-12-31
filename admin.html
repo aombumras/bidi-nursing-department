@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ผู้ดูแลเว็บ กลุ่มการพยาบาล</title>
+<meta name="claude:search" content="หน้าผู้ดูแลเว็บไซต์กลุ่มการพยาบาล เพิ่ม แก้ไข จัดลำดับ ลบรายการ เปลี่ยนรูปและข้อความทุกส่วน มีเมนูด้านข้างสีน้ำเงิน Admin page for editing text and photos of a nursing department website.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12305a;--deep:#0c2344;--gold:#b08a3c;--ink:#1d2939;--soft:#526077;--line:#dfe4ec;--tint:#f4f6f9;--bad:#a3341f;--ok:#256a45;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden],.hidden{display:none!important}
+body{margin:0;background:var(--tint);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans Thai","Noto Sans Thai",sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;line-height:1.4;color:var(--navy)}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #6f9ad6;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font-weight:500;line-height:1.4;text-decoration:none}.btn:hover{border-color:var(--navy)}
+.btn.main{background:var(--navy);border-color:var(--navy);color:#fff}.btn.main:hover{background:var(--deep)}.btn.bad{color:var(--bad)}.btn.bad.main{background:var(--bad);border-color:var(--bad);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.btn.sq{padding:0;width:44px}
+#login{max-width:400px;margin:8vh auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:12px}#login img{height:64px;margin-bottom:16px;display:block}#login h1{font-size:22px;margin-bottom:16px}
+#app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--navy);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}aside h1{color:#fff;font-size:18px;padding:0 10px 14px}
+#tabs{display:flex;flex-direction:column;gap:4px}#tabs button,aside .link{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;border:0;border-radius:8px;background:none;color:#fff;text-align:left;text-decoration:none;font-weight:500;white-space:nowrap}#tabs button:hover,aside .link:hover{background:var(--deep)}#tabs button[aria-current=true]{background:#fff;color:var(--navy)}#tabs small{margin-left:auto;font-size:14px;font-weight:400}
+.end{margin-top:auto}.end p{padding:0 12px 6px;font-size:14px;color:#c9d5e6;overflow-wrap:anywhere}
+main{padding:24px clamp(16px,3vw,36px) 80px;max-width:1000px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.top h2{font-size:24px;margin-right:auto}
+.note{padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;background:#fff;margin-bottom:16px}.note .btn{margin-top:10px}.note.bad{border-left-color:var(--bad)}.msg{margin:12px 0 0;font-weight:500}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px 10px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.thumb{width:76px;height:76px;border-radius:8px;overflow:hidden;background:var(--tint)}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.nopic{height:100%;display:grid;place-items:center;color:#9aa5b5}.nopic span{display:none}
+.row h3{font-size:16.5px;overflow-wrap:anywhere}.row p{font-size:15px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.row .dead{color:var(--bad)}.acts{display:flex;gap:6px}
+.card2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}.card2 h3{font-size:18px;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.f{margin-bottom:14px}.f label,.f .lb{display:block;font-weight:500;margin-bottom:4px}.f input,.f textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid #bcc6d4;border-radius:8px;background:#fff}.f textarea{min-height:96px;resize:vertical}.hint{font-size:14.5px;color:var(--soft)}
+.pick{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}.pick .box{height:120px;border-radius:8px;background:var(--tint);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:#9aa5b5}.pick img{width:100%;height:100%;object-fit:contain}.pick .go{display:flex;flex-wrap:wrap;gap:8px}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0;background:var(--tint)}
+dialog{width:min(620px,calc(100vw - 24px));max-height:92vh;padding:0;border:0;border-radius:12px;color:var(--ink);box-shadow:0 20px 60px #0006}dialog::backdrop{background:#0c2344b3}dialog form{padding:22px}dialog h3{font-size:20px;margin-bottom:14px}.foot{display:flex;gap:10px;margin-top:16px}.foot .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);padding:12px 20px;border-radius:8px;background:var(--deep);color:#fff;opacity:0;pointer-events:none;transition:.25s;z-index:9}#toast.show{opacity:1;transform:translate(-50%,0)}
+progress{width:100%;accent-color:var(--navy)}
+@media(max-width:860px){#app{display:block}aside{position:sticky;height:auto;z-index:5;padding:10px 12px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px}aside h1{padding:0;font-size:17px}.end{display:contents}.end p{display:none}aside .link{width:44px;min-height:44px;padding:0;justify-content:center}aside .link span{display:none}#tabs{grid-column:1/-1;order:9;flex-direction:row;overflow-x:auto}#tabs button{width:auto;flex:none}#tabs small{margin-left:0}
+.row{grid-template-columns:64px minmax(0,1fr)}.thumb{width:64px;height:64px}.acts{grid-column:1/-1}.acts .grow{flex:1}.two{grid-template-columns:1fr}.pick{grid-template-columns:110px minmax(0,1fr)}.pick .box{height:100px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<form id="login" hidden>
+  <img src="logo.png" alt="สถาบันบำราศนราดูร"><h1>เข้าสู่ระบบผู้ดูแลเว็บ</h1>
+  <div class="f"><label for="em">ชื่อผู้ใช้</label><input id="em" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+  <div class="f"><label for="pw">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password" required></div>
+  <button class="btn main" id="in" style="width:100%">เข้าสู่ระบบ</button>
+  <button type="button" class="btn" id="fg" style="width:100%;margin-top:8px">ลืมรหัสผ่าน</button>
+  <p class="msg" id="lmsg" role="status"></p>
+</form>
+<div id="app" hidden>
+  <aside><h1>ผู้ดูแลเว็บ</h1><nav id="tabs" aria-label="ส่วนของเว็บ"></nav>
+    <div class="end"><p id="who"></p><a class="link" href="index.html" data-ic="home" aria-label="ดูหน้าเว็บ"><span>ดูหน้าเว็บ</span></a><button type="button" class="link" id="out" data-ic="out" aria-label="ออกจากระบบ" style="border:0;background:none"><span>ออกจากระบบ</span></button></div></aside>
+  <main><div id="notes"></div><div id="page"></div></main>
+</div>
+<dialog id="dlg"><form id="ed" novalidate></form></dialog>
+<dialog id="ask"><form method="dialog"><h3>ลบรายการนี้?</h3><p id="ask-t"></p><p class="hint" style="margin-top:6px">ลบแล้วกู้คืนไม่ได้ ทั้งข้อความและรูปที่เก็บใน Firebase</p><div class="foot"><button class="btn" value="no">ยกเลิก</button><button class="btn bad main" value="yes">ลบ</button></div></form></dialog>
+<input type="file" id="many" accept="image/*" multiple hidden><input type="file" id="multi" accept="image/*" multiple hidden>
+<div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+document.querySelectorAll('[data-ic]').forEach(el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.ic)));
+const demo = !FB.on;
+const NAMES = { slides: 'ภาพสไลด์หน้าแรก', settings: 'ข้อความและโลโก้', executives: 'ทีมบริหาร', news: 'ประกาศและข่าว', congratulations: 'แสดงความยินดี', compliments: 'คำชมเชย', albums: 'ภาพกิจกรรม' };
+// ช่องกรอก: ชื่อช่อง, คำอธิบาย, ชนิด, จำเป็นหรือไม่
+const FIELDS = {
+  slides: [['title', 'ข้อความบนภาพ (ไม่บังคับ)'], ['detail', 'รายละเอียดเมื่อเปิดภาพเต็ม (ไม่บังคับ)', 'long']],
+  executives: [['name', 'ชื่อ-สกุล', '', 1], ['position', 'ตำแหน่ง'], ['bio', 'หน้าที่รับผิดชอบ', 'long']],
+  news: [['title', 'หัวข้อ', '', 1], ['type', 'ประเภท เช่น ประกาศสำคัญ'], ['date', 'วันที่'], ['summary', 'ข้อความย่อบนการ์ด', 'long'], ['detail', 'รายละเอียดทั้งหมด', 'long']],
+  congratulations: [['personName', 'ชื่อผู้ได้รับการแสดงความยินดี', '', 1], ['awardType', 'ประเภท เช่น วิชาการ'], ['title', 'หัวข้อ', 'long'], ['detail', 'รายละเอียด', 'long'], ['date', 'วันที่']],
+  compliments: [['staffOrUnit', 'บุคลากรหรือหน่วยงาน'], ['badge', 'ป้าย เช่น บริการด้วยหัวใจ'], ['message', 'คำชมเชย', 'long'], ['sender', 'ผู้มอบคำชม'], ['date', 'วันที่']],
+  albums: [['title', 'ชื่อกิจกรรม', '', 1], ['category', 'หมวดหมู่'], ['date', 'วันที่'], ['description', 'รายละเอียด', 'long']]
+};
+const HEAD = { slides: x => [x.title || 'ภาพสไลด์', x.detail], executives: x => [x.name, x.position], news: x => [x.title, [x.type, thDate(x.date)].filter(Boolean).join(' · ')], congratulations: x => [x.personName, x.title], compliments: x => [x.staffOrUnit, x.message], albums: x => [x.title, thDate(x.date)] };
+let data = {}, tab = 'slides', find = '', limit = 30, dirty = false;
+
+const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 2600); };
+const say = (el, t, k = '') => { el.textContent = t; el.className = 'msg ' + k; };
+const newId = p => p + '_' + Date.now() + Math.random().toString(36).slice(2, 5);
+const today = () => { const d = new Date; return `${d.getDate()} ${TH_MONTHS[d.getMonth()]} ${d.getFullYear() + 543}`; };
+
+// ---------- บันทึก (โหมดทดลองเก็บในหน้านี้เท่านั้น) ----------
+async function change(part, fn) { data[part] = demo ? fn(structuredClone(data[part])) : await FB.change(part, fn); }
+const upload = img => demo ? img.full : FB.upload(img);
+const drop = url => { if (!demo && isFb(url) && !JSON.stringify(data).includes(url)) return FB.removeImage(url); };
+function failed(e) { console.error(e); if (e.code === 'LOGIN') { $('dlg').close(); showLogin(e.message); } return e.message; }
+
+// ---------- ย่อรูป ----------
+async function shrink(file) {
+  let img;
+  try { img = await createImageBitmap(new Blob([await file.arrayBuffer()], { type: file.type })); } catch { throw new Error(`เปิดไฟล์ ${file.name || 'รูป'} ไม่ได้ กรุณาใช้ JPG หรือ PNG`); }
+  const make = (side, max) => {
+    for (let q = .84, s = side; ; q -= .08) {
+      if (q < .5) { q = .72; s *= .8; }
+      const k = Math.min(1, s / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+      const out = c.toDataURL('image/jpeg', q);
+      if (out.length * .75 <= max) return out;
+    }
+  };
+  const out = { full: make(1600, 600000), thumb: make(720, 80000) };
+  img.close();
+  return out;
+}
+
+// ช่องเลือกรูปพร้อมภาพตัวอย่าง ใช้ทั้งในรายการและหน้าปก
+function picker(id, label, url) {
+  return `<div class="f"><span class="lb">${label}</span><div class="pick" id="${id}" data-url="${esc(url)}"><div class="box">${icon('image')}</div><div><div class="go"><button type="button" class="btn" data-pick>${icon('camera')}${url ? 'เปลี่ยนรูป' : 'เลือกรูป'}</button><button type="button" class="btn bad" data-clear ${url ? '' : 'hidden'}>เอารูปออก</button></div><p class="hint" style="margin-top:6px">${linkExpired(url) ? 'ลิงก์รูปเดิมหมดอายุ กรุณาเลือกรูปใหม่' : 'ใช้ไฟล์ JPG หรือ PNG ระบบย่อขนาดให้'}</p><input type="file" accept="image/*" hidden></div></div></div>`;
+}
+const picks = {};
+function bindPicker(id, onchange = () => {}) {
+  const el = $(id), box = el.querySelector('.box'), file = el.querySelector('input'), clear = el.querySelector('[data-clear]');
+  const st = picks[id] = { url: el.dataset.url, job: null };
+  const preview = src => { box.innerHTML = src && !linkExpired(src) ? '<img alt="ตัวอย่างรูป">' : icon('image'); const i = box.querySelector('img'); if (i) { i.onerror = () => { box.innerHTML = icon('image'); }; setImg(i, src); } };
+  preview(st.url);
+  el.querySelector('[data-pick]').onclick = () => file.click();
+  clear.onclick = () => { st.url = ''; st.job = null; preview(''); clear.hidden = true; onchange(); };
+  file.onchange = () => {
+    if (!file.files[0]) return;
+    const job = st.job = shrink(file.files[0]); // อ่านไฟล์ทันที กันแอนดรอยด์ปิดสิทธิ์อ่านรูปภายหลัง
+    job.then(i => { if (st.job === job) { preview(i.full); clear.hidden = false; onchange(); } }, e => { if (st.job === job) { st.job = null; toast(e.message); } });
+    file.value = '';
+  };
+}
+// อัปโหลดครั้งเดียว ถ้าบันทึกข้อความไม่สำเร็จแล้วกดใหม่จะไม่ส่งรูปซ้ำ
+async function picked(id) { const st = picks[id]; if (st.job) { st.url = await upload(await st.job); st.job = null; } return st.url; }
+
+// ---------- หน้าจอ ----------
+function draw() {
+  $('tabs').innerHTML = Object.entries(NAMES).map(([k, n]) => `<button type="button" data-tab="${k}" aria-current="${k === tab}">${icon(k)}${n}${k === 'settings' ? '' : `<small>${data[k].length}</small>`}</button>`).join('');
+  const now = $('tabs').querySelector('[aria-current=true]'); $('tabs').scrollLeft = now.offsetLeft - 60;
+  tab === 'settings' ? drawSettings() : drawList();
+}
+function drawList() {
+  const dead = data[tab].filter(x => linkExpired(x[imgKey(tab)])).length;
+  $('page').innerHTML = `<div class="top"><h2>${NAMES[tab]}</h2><button type="button" class="btn main" data-add>${icon('plus')}${tab === 'slides' ? 'เพิ่มรูป' : 'เพิ่มรายการ'}</button></div>
+    ${tab === 'slides' ? `<div class="note"><p>รูปเรียงตามลำดับนี้และเลื่อนทุก 5 วินาที ผู้ชมแตะเพื่อเปิดภาพเต็มได้ ถ้ามีรูปเดียวจะแสดงนิ่ง ๆ รูปแนวนอนจะเห็นใหญ่ที่สุด</p><button type="button" class="btn" data-multi>${icon('image')}เพิ่มหลายรูปพร้อมกัน</button><progress id="xp" hidden></progress><p class="msg" id="xm" role="status"></p></div>` : ''}
+    ${dead ? `<div class="note bad"><p>มีรูปที่ลิงก์หมดอายุ ${dead} รูป ถ้ามีไฟล์ที่ดาวน์โหลดจาก Facebook และยังไม่เปลี่ยนชื่อไฟล์ เลือกพร้อมกันได้เลย ระบบจับคู่กับรายการให้</p><button type="button" class="btn" data-many>${icon('image')}เติมรูปที่หมดอายุ</button><progress id="mp" hidden></progress><p class="msg" id="mm" role="status"></p></div>` : ''}
+    ${data[tab].length > 8 ? `<div class="f"><label for="q">ค้นหา</label><input id="q" type="search" value="${esc(find)}"></div>` : ''}<div id="rows"></div>`;
+  rows();
+}
+function rows() {
+  const all = data[tab], q = find.trim().toLowerCase(), list = all.map((x, i) => [x, i]).filter(([x]) => !q || FIELDS[tab].some(([k]) => String(x[k] || '').toLowerCase().includes(q)));
+  $('rows').innerHTML = list.slice(0, limit).map(([x, i]) => { const [a, b] = HEAD[tab](x), u = x[imgKey(tab)];
+    return `<article class="row" data-id="${esc(x.id)}"><div class="thumb">${pic(u, '')}</div><div><h3>${esc(a || 'ไม่มีชื่อ')}</h3><p>${esc(b)}</p>${linkExpired(u) ? '<p class="dead">รูปหมดอายุ</p>' : ''}</div><div class="acts"><button type="button" class="btn grow" data-edit>แก้ไข</button>${q ? '' : `<button type="button" class="btn sq" data-mv="-1" aria-label="เลื่อนขึ้น" ${i ? '' : 'disabled'}>${icon('up')}</button><button type="button" class="btn sq" data-mv="1" aria-label="เลื่อนลง" ${i < all.length - 1 ? '' : 'disabled'}>${icon('down')}</button>`}<button type="button" class="btn bad" data-del>ลบ</button></div></article>`; }).join('') || `<p class="note">${q ? 'ไม่พบรายการที่ค้นหา' : 'ยังไม่มีรายการ กดเพิ่มรายการเพื่อเริ่ม'}</p>`;
+  if (list.length > limit) $('rows').insertAdjacentHTML('beforeend', `<button type="button" class="btn" data-more style="width:100%">แสดงเพิ่ม (เหลือ ${list.length - limit})</button>`);
+  watchImages();
+}
+const input = ([k, l, t, must], v, pre) => `<div class="f"><label for="${pre}${k}">${l}</label>${t === 'long' ? `<textarea id="${pre}${k}">${esc(v)}</textarea>` : `<input id="${pre}${k}" value="${esc(v)}" ${must ? 'required' : ''}>`}</div>`;
+
+function edit(id) {
+  const part = tab, key = imgKey(part), x = data[part].find(v => v.id === id), was = x || (FIELDS[part].some(f => f[0] === 'date') ? { date: today() } : {});
+  $('ed').innerHTML = `<h3>${x ? 'แก้ไข' : 'เพิ่ม'}: ${NAMES[part]}</h3>${picker('e-img', 'รูปภาพ', was[key] || '')}${FIELDS[part].map(f => input(f, f[0] === 'date' ? thDate(was.date) : plain(was[f[0]]), 'e-')).join('')}<p class="msg" id="emsg" role="status"></p><div class="foot"><button type="button" class="btn" data-x>ยกเลิก</button><button class="btn main" id="esave">บันทึก</button></div>`;
+  bindPicker('e-img');
+  $('dlg').showModal();
+  $('ed').querySelector('[data-x]').onclick = () => $('dlg').close();
+  const nid = x ? x.id : newId(part);
+  $('ed').onsubmit = async e => {
+    e.preventDefault();
+    const miss = FIELDS[part].find(([k, , , m]) => m && !$('e-' + k).value.trim());
+    if (miss) { say($('emsg'), `กรุณากรอก${miss[1]}`, 'bad'); return $('e-' + miss[0]).focus(); }
+    if (part === 'slides' && !picks['e-img'].url && !picks['e-img'].job) return say($('emsg'), 'กรุณาเลือกรูป', 'bad');
+    const b = $('esave'); b.disabled = true; say($('emsg'), 'กำลังบันทึก');
+    try {
+      const v = Object.fromEntries(FIELDS[part].map(([k]) => [k, $('e-' + k).value.trim()]));
+      v[key] = await picked('e-img');
+      await change(part, list => {
+        const i = list.findIndex(o => o.id === nid);
+        if (i >= 0) list[i] = { ...list[i], ...v }; else if (['executives', 'slides'].includes(part)) list.push({ id: nid, ...v }); else list.unshift({ id: nid, ...v });
+        return list;
+      });
+      if (was[key] !== v[key]) drop(was[key]);
+      $('dlg').close(); draw(); toast('บันทึกแล้ว หน้าเว็บอัปเดตทันที');
+    } catch (err) { say($('emsg'), failed(err), 'bad'); }
+    b.disabled = false;
+  };
+}
+
+function drawSettings() {
+  const s = data.settings, m = getMenus(s), logo = (s.siteLogo || '').includes(OLD_LOGO) ? '' : s.siteLogo || '';
+  $('page').innerHTML = `<form id="sf"><div class="top"><h2>${NAMES.settings}</h2></div>
+    <div class="card2"><h3>ข้อความเหนือภาพสไลด์</h3>${input(['heroTitle', 'หัวข้อ'], s.heroTitle, 's-')}<p class="hint">รูปหน้าแรกอยู่ในเมนู "ภาพสไลด์หน้าแรก"</p></div>
+    <div class="card2"><h3>หัวหน้ากลุ่มการพยาบาล</h3><div class="two">${input(['chiefPosition', 'ชื่อ-สกุล'], s.chiefPosition, 's-')}${input(['chiefName', 'ตำแหน่ง'], s.chiefName, 's-')}</div>${input(['chiefQuote', 'ข้อความจากหัวหน้ากลุ่ม', 'long'], s.chiefQuote, 's-')}${picker('s-chiefImg', 'รูปหัวหน้ากลุ่ม (แนวนอน)', s.chiefImg || '')}</div>
+    <div class="card2"><h3>โลโก้</h3>${picker('s-siteLogo', 'เว้นว่างไว้จะใช้โลโก้ DDC สถาบันบำราศนราดูร', logo)}</div>
+    <div class="card2"><h3>ชื่อเมนู</h3><div class="two">${m.map(x => input([x.id, MENUS.find(y => y[0] === x.id)[1]], x.label, 'm-')).join('')}</div></div>
+    <div class="bar"><button class="btn main" id="ssave">บันทึกการเปลี่ยนแปลง</button><p class="msg" id="smsg" role="status"></p></div></form>`;
+  const mark = () => { dirty = true; say($('smsg'), 'ยังไม่ได้บันทึก'); };
+  for (const k of ['chiefImg', 'siteLogo']) bindPicker('s-' + k, mark);
+  $('sf').oninput = e => { if (e.target.type !== 'file') mark(); };
+  $('sf').onsubmit = async e => {
+    e.preventDefault(); $('ssave').disabled = true; say($('smsg'), 'กำลังบันทึก');
+    try {
+      const v = Object.fromEntries(['heroTitle', 'chiefPosition', 'chiefName', 'chiefQuote'].map(k => [k, $('s-' + k).value.trim()])), old = { ...s };
+      for (const k of ['chiefImg', 'siteLogo']) v[k] = await picked('s-' + k);
+      v.menusJson = JSON.stringify(m.map(x => ({ id: x.id, label: $('m-' + x.id).value.trim() || x.label })));
+      await change('settings', o => ({ ...o, ...v }));
+      for (const k of ['chiefImg', 'siteLogo']) if (old[k] !== v[k]) drop(old[k]);
+      dirty = false; draw(); toast('บันทึกแล้ว หน้าเว็บอัปเดตทันที');
+    } catch (err) { say($('smsg'), failed(err), 'bad'); $('ssave').disabled = false; }
+  };
+}
+
+$('tabs').onclick = e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  if (dirty && !b.dataset.sure) { b.dataset.sure = 1; return toast('มีข้อความที่ยังไม่ได้บันทึก กดเมนูอีกครั้งเพื่อทิ้งการแก้ไข'); }
+  dirty = false; tab = b.dataset.tab; find = ''; limit = 30; draw(); scrollTo(0, 0);
+};
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+$('page').oninput = e => { if (e.target.id === 'q') { find = e.target.value; limit = 30; rows(); } };
+let moving = false;
+$('page').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.closest('.row')?.dataset.id, d = b.dataset, part = tab;
+  if ('add' in d) edit(); else if ('edit' in d) edit(id); else if ('more' in d) { limit += 30; rows(); } else if ('many' in d) $('many').click(); else if ('multi' in d) $('multi').click();
+  else if (d.mv && !moving) {
+    moving = true;
+    try { await change(part, l => { const i = l.findIndex(x => x.id === id), j = i + +d.mv; if (i >= 0 && l[j]) [l[i], l[j]] = [l[j], l[i]]; return l; }); if (tab === part) rows(); toast('เปลี่ยนลำดับแล้ว'); } catch (x) { toast(failed(x)); }
+    moving = false;
+  } else if ('del' in d) {
+    const x = data[part].find(v => v.id === id); $('ask-t').textContent = HEAD[part](x)[0] || 'รายการที่ไม่มีชื่อ'; $('ask').returnValue = ''; $('ask').showModal();
+    $('ask').onclose = async () => { if ($('ask').returnValue !== 'yes') return;
+      try { await change(part, l => l.filter(v => v.id !== id)); drop(x[imgKey(part)]); draw(); toast('ลบแล้ว'); } catch (err) { toast(failed(err)); } };
+  }
+};
+
+// ---------- เพิ่มสไลด์หลายรูปพร้อมกัน ----------
+$('multi').onchange = async e => {
+  const files = [...e.target.files].map(f => { const data = f.arrayBuffer(); data.catch(() => {}); return { name: f.name, type: f.type, arrayBuffer: () => data }; }), add = [], bad = [], bar = $('xp'), msg = $('xm');
+  e.target.value = ''; if (!files.length) return;
+  bar.hidden = false; bar.max = files.length; bar.value = 0; let stop = '';
+  for (const f of files) {
+    say(msg, `กำลังลงรูปที่ ${bar.value + 1} จาก ${files.length}`);
+    try { add.push({ id: newId('slides'), title: '', detail: '', imageUrl: await upload(await shrink(f)) }); }
+    catch (x) { if (x.code) { stop = failed(x); break; } bad.push(f.name); }
+    bar.value++;
+  }
+  try {
+    if (add.length) await change('slides', l => [...l, ...add.filter(a => !l.some(x => x.id === a.id))]);
+    if (tab === 'slides') { draw(); const t = [stop, bad.length && `เปิดไฟล์ไม่ได้: ${bad.join(', ')}`].filter(Boolean).join(' '); if (t) say($('xm'), t, 'bad'); }
+    toast(`เพิ่มแล้ว ${add.length} รูป`);
+  } catch (x) { say(msg, failed(x), 'bad'); }
+};
+
+// ---------- เติมรูปที่หมดอายุ: จับคู่ด้วยเลขรูปในชื่อไฟล์จาก Facebook ----------
+$('many').onchange = async e => {
+  const part = tab, key = imgKey(part), files = [...e.target.files], ready = files.map(f => ({ f, img: null }));
+  e.target.value = '';
+  const num = s => /\d+_(\d{10,})_\d+/.exec(s)?.[1], done = {}, lost = [], bar = $('mp'), msg = $('mm');
+  bar.hidden = false; bar.max = files.length; bar.value = 0;
+  try {
+    for (const { f } of ready) {
+      const n = num(f.name), hit = n && data[part].filter(x => linkExpired(x[key]) && num(x[key]) === n);
+      say(msg, `กำลังลงรูปที่ ${bar.value + 1} จาก ${files.length}`);
+      if (hit?.length) { try { const u = await upload(await shrink(f)); hit.forEach(x => { done[x.id] = u; }); } catch (x) { if (['LOGIN', 'QUOTA', 'NETWORK', 'DENIED'].includes(x.code)) throw x; lost.push(f.name); } } else lost.push(f.name);
+      bar.value++;
+    }
+  } catch (x) { toast(failed(x)); }
+  const n = Object.keys(done).length;
+  try {
+    if (n) await change(part, l => l.map(x => done[x.id] ? { ...x, [key]: done[x.id] } : x));
+    draw(); toast(`เติมรูปแล้ว ${n} รายการ`);
+    if (lost.length && $('mm')) say($('mm'), `ไม่พบรายการที่ตรงกับ ${lost.length} ไฟล์: ${lost.slice(0, 5).join(', ')}`, 'bad');
+  } catch (x) { say(msg, failed(x), 'bad'); }
+};
+
+// ---------- ย้ายข้อมูลจากชีตครั้งแรก ----------
+async function migrate(missing) {
+  const b = $('mig'), msg = $('gm'), bar = $('gp'); b.disabled = true; bar.hidden = false; let skip = 0, moved = 0;
+  try {
+    say(msg, 'กำลังอ่านข้อมูลจากชีต');
+    const src = await loadSheet(), box = {};
+    const move = async u => { // ย้ายเฉพาะรูปที่ยังเปิดได้ รูปอื่นเก็บลิงก์เดิมไว้
+      if (!u || isFb(u)) return u;
+      if (linkExpired(u)) { skip++; return u; }
+      if (box[u]) return box[u];
+      try { const r = await fetch(u); if (!r.ok) throw 0; box[u] = await FB.upload(await shrink(await r.blob())); moved++; return box[u]; } catch (x) { if (x?.code) throw x; skip++; return u; }
+    };
+    bar.max = missing.length; bar.value = 0;
+    for (const p of missing) {
+      say(msg, `กำลังย้าย${NAMES[p]}`);
+      let v = src[p] || (p === 'settings' ? {} : []);
+      if (p === 'settings') { v = { ...v }; if ((v.siteLogo || '').includes(OLD_LOGO)) v.siteLogo = ''; v.heroImg = ''; for (const k of ['chiefImg', 'siteLogo']) v[k] = await move(v[k]); }
+      else { const out = []; for (const x of v) out.push({ ...x, id: x.id || newId(p), ...('date' in x && { date: thDate(x.date) }), [imgKey(p)]: await move(x[imgKey(p)]) }); v = out; }
+      await FB.change(p, () => v); bar.value++;
+    }
+    await boot(); toast(`ย้ายข้อมูลแล้ว รูป ${moved} รูป${skip ? ` เหลือรูปที่เปิดไม่ได้ ${skip} รูป` : ''}`);
+  } catch (e) { say(msg, failed(e) + ' กดย้ายอีกครั้งเพื่อทำต่อ', 'bad'); b.disabled = false; }
+}
+
+// ---------- เริ่มทำงาน ----------
+function showLogin(t = '') { $('app').hidden = true; $('login').hidden = false; say($('lmsg'), t, t ? 'bad' : ''); }
+async function boot() {
+  $('notes').innerHTML = '';
+  if (demo) {
+    data = await loadSnapshot(); data.settings ||= {};
+    $('notes').innerHTML = '<div class="note"><p>โหมดทดลอง: ยังไม่ได้ใส่ค่า Firebase ใน config.js ลองแก้ได้ทุกปุ่ม แต่การแก้ไขจะหายเมื่อปิดหน้านี้</p></div>';
+  } else {
+    await FB.checkAdmin();
+    const r = await FB.load(PARTS), missing = PARTS.filter(p => !r[p]);
+    data = Object.fromEntries(PARTS.map(p => [p, r[p]?.data || (p === 'settings' ? {} : [])]));
+    if (missing.length) { $('notes').innerHTML = `<div class="note"><p>ยังไม่ได้ย้ายข้อมูล: ${missing.map(p => NAMES[p]).join(', ')} กดปุ่มนี้ครั้งเดียวเพื่อย้ายข้อความและรูปจากชีตเดิม ข้อมูลในชีตไม่ถูกแก้ไข</p><button type="button" class="btn main" id="mig">ย้ายข้อมูลจากชีต</button><progress id="gp" hidden></progress><p class="msg" id="gm" role="status"></p></div>`; $('mig').onclick = () => migrate(missing); }
+  }
+  $('who').textContent = demo ? 'โหมดทดลอง' : FB.user().email.replace('@bidi-nursing.firebaseapp.com', ''); $('out').hidden = demo;
+  $('login').hidden = true; $('app').hidden = false; draw();
+}
+// Firebase เก็บชื่อผู้ใช้เป็นรูปแบบอีเมล พิมพ์ admin จึงเติมส่วนท้ายให้ (ใส่อีเมลเต็มก็ได้)
+const account = () => { const v = $('em').value.trim().toLowerCase(); return !v || v.includes('@') ? v : v + '@bidi-nursing.firebaseapp.com'; };
+const start = () => boot().catch(e => { console.error(e); const u = FB.user(); showLogin(e.message + (e.code === 'DENIED' && u ? ` รหัสผู้ใช้ (UID) ของบัญชีนี้คือ ${u.uid}` : '')); });
+$('login').onsubmit = async e => { e.preventDefault(); $('in').disabled = true; say($('lmsg'), 'กำลังเข้าสู่ระบบ'); try { await FB.login(account(), $('pw').value); $('pw').value = ''; await start(); } catch (x) { say($('lmsg'), x.message, 'bad'); } $('in').disabled = false; };
+$('fg').onclick = async () => { const m = account(); if (!m) return say($('lmsg'), 'กรอกชื่อผู้ใช้ก่อน แล้วกดลืมรหัสผ่านอีกครั้ง', 'bad'); if (m.endsWith('@bidi-nursing.firebaseapp.com')) return say($('lmsg'), 'ชื่อผู้ใช้นี้ไม่มีอีเมลรับลิงก์ ให้เจ้าของโปรเจกต์ลบแล้วสร้างบัญชีใหม่ใน Firebase > Authentication > Users และใส่ UID ใหม่ในกฎ', 'bad'); try { await FB.reset(m); say($('lmsg'), 'ถ้าอีเมลนี้มีบัญชีอยู่ ระบบส่งลิงก์ตั้งรหัสผ่านใหม่ไปให้แล้ว', 'ok'); } catch (x) { say($('lmsg'), x.message, 'bad'); } };
+$('out').onclick = () => { FB.logout(); showLogin(); };
+demo || FB.user() ? start() : showLogin();
+}
+</script>
+</body>
+</html>

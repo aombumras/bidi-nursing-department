@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ผู้ดูแลเว็บ: ใส่ User UID จากหน้า Authentication คั่นหลายคนด้วยเครื่องหมายจุลภาค
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in [
+        'PUT_USER_UID_HERE'
+      ];
+    }
+
+    // ข้อความและรูปบนเว็บ: ทุกคนอ่านได้ ผู้ดูแลเท่านั้นที่แก้ได้
+    match /site/{id}   { allow get: if true; allow write: if isAdmin(); }
+    match /thumbs/{id} { allow get: if true; allow create, delete: if isAdmin(); }
+    match /images/{id} { allow get: if true; allow create, delete: if isAdmin(); }
+
+    // ใช้ตรวจว่าบัญชีที่เข้าสู่ระบบเป็นผู้ดูแลหรือไม่
+    match /check/{id}  { allow get: if isAdmin(); }
+  }
+}
