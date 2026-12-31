@@ -19,6 +19,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;line-height:1.4;color:var(--navy)}b
 .btn.main{background:var(--navy);border-color:var(--navy);color:#fff}.btn.main:hover{background:var(--deep)}.btn.bad{color:var(--bad)}.btn.bad.main{background:var(--bad);border-color:var(--bad);color:#fff}.btn:disabled{opacity:.5;cursor:default}
 .btn.sq{padding:0;width:44px}
 #login{max-width:400px;margin:8vh auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:12px}#login img{height:64px;margin-bottom:16px;display:block}#login h1{font-size:22px;margin-bottom:16px}
+.pwbox{position:relative}.pwbox input{padding-right:54px}#eye{position:absolute;right:1px;top:1px;bottom:1px;width:48px;border:0;border-radius:8px;background:none;color:var(--soft);display:grid;place-items:center}#eye[aria-pressed=true] .slash{display:none}#pw::-ms-reveal{display:none}
 #app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
 aside{background:var(--navy);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}aside h1{color:#fff;font-size:18px;padding:0 10px 14px}
 #tabs{display:flex;flex-direction:column;gap:4px}#tabs button,aside .link{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;border:0;border-radius:8px;background:none;color:#fff;text-align:left;text-decoration:none;font-weight:500;white-space:nowrap}#tabs button:hover,aside .link:hover{background:var(--deep)}#tabs button[aria-current=true]{background:#fff;color:var(--navy)}#tabs small{margin-left:auto;font-size:14px;font-weight:400}
@@ -45,7 +46,7 @@ progress{width:100%;accent-color:var(--navy)}
 <form id="login" hidden>
   <img src="logo.png" alt="สถาบันบำราศนราดูร"><h1>เข้าสู่ระบบผู้ดูแลเว็บ</h1>
   <div class="f"><label for="em">ชื่อผู้ใช้</label><input id="em" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
-  <div class="f"><label for="pw">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password" required></div>
+  <div class="f"><label for="pw">รหัสผ่าน</label><div class="pwbox"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button type="button" id="eye" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 20 20 4"/></svg></button></div></div>
   <button class="btn main" id="in" style="width:100%">เข้าสู่ระบบ</button>
   <button type="button" class="btn" id="fg" style="width:100%;margin-top:8px">ลืมรหัสผ่าน</button>
   <p class="msg" id="lmsg" role="status"></p>
@@ -311,8 +312,10 @@ async function boot() {
 // Firebase เก็บชื่อผู้ใช้เป็นรูปแบบอีเมล พิมพ์ admin จึงเติมส่วนท้ายให้ (ใส่อีเมลเต็มก็ได้)
 const account = () => { const v = $('em').value.trim().toLowerCase(); return !v || v.includes('@') ? v : v + '@bidi-nursing.firebaseapp.com'; };
 const start = () => boot().catch(e => { console.error(e); const u = FB.user(); showLogin(e.message + (e.code === 'DENIED' && u ? ` รหัสผู้ใช้ (UID) ของบัญชีนี้คือ ${u.uid}` : '')); });
-$('login').onsubmit = async e => { e.preventDefault(); $('in').disabled = true; say($('lmsg'), 'กำลังเข้าสู่ระบบ'); try { await FB.login(account(), $('pw').value); $('pw').value = ''; await start(); } catch (x) { say($('lmsg'), x.message, 'bad'); } $('in').disabled = false; };
+$('login').onsubmit = async e => { e.preventDefault(); reveal(false); $('in').disabled = true; say($('lmsg'), 'กำลังเข้าสู่ระบบ'); try { await FB.login(account(), $('pw').value); $('pw').value = ''; await start(); } catch (x) { say($('lmsg'), x.message, 'bad'); } $('in').disabled = false; };
 $('fg').onclick = async () => { const m = account(); if (!m) return say($('lmsg'), 'กรอกชื่อผู้ใช้ก่อน แล้วกดลืมรหัสผ่านอีกครั้ง', 'bad'); if (m.endsWith('@bidi-nursing.firebaseapp.com')) return say($('lmsg'), 'ชื่อผู้ใช้นี้ไม่มีอีเมลรับลิงก์ ให้เจ้าของโปรเจกต์ลบแล้วสร้างบัญชีใหม่ใน Firebase > Authentication > Users และใส่ UID ใหม่ในกฎ', 'bad'); try { await FB.reset(m); say($('lmsg'), 'ถ้าอีเมลนี้มีบัญชีอยู่ ระบบส่งลิงก์ตั้งรหัสผ่านใหม่ไปให้แล้ว', 'ok'); } catch (x) { say($('lmsg'), x.message, 'bad'); } };
+const reveal = on => { $('pw').type = on ? 'text' : 'password'; $('eye').setAttribute('aria-pressed', on); $('eye').setAttribute('aria-label', on ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'); };
+$('eye').onclick = () => { reveal($('pw').type === 'password'); $('pw').focus(); };
 $('out').onclick = () => { FB.logout(); showLogin(); };
 demo || FB.user() ? start() : showLogin();
 }
