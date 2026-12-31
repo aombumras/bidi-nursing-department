@@ -18,7 +18,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;line-height:1.4;color:var(--navy)}b
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font-weight:500;line-height:1.4;text-decoration:none}.btn:hover{border-color:var(--navy)}
 .btn.main{background:var(--navy);border-color:var(--navy);color:#fff}.btn.main:hover{background:var(--deep)}.btn.bad{color:var(--bad)}.btn.bad.main{background:var(--bad);border-color:var(--bad);color:#fff}.btn:disabled{opacity:.5;cursor:default}
 .btn.sq{padding:0;width:44px}
-#login{max-width:400px;margin:8vh auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:12px}#login img{height:64px;margin-bottom:16px;display:block}#login h1{font-size:22px;margin-bottom:16px}
+#login{width:calc(100% - 32px);max-width:400px;margin:8vh auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:12px}#login img{height:64px;margin-bottom:16px;display:block}#login h1{font-size:22px;margin-bottom:16px}
 .pwbox{position:relative}.pwbox input{padding-right:54px}#eye{position:absolute;right:1px;top:1px;bottom:1px;width:48px;border:0;border-radius:8px;background:none;color:var(--soft);display:grid;place-items:center}#eye[aria-pressed=true] .slash{display:none}#pw::-ms-reveal{display:none}
 #app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
 aside{background:var(--navy);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}aside h1{color:#fff;font-size:18px;padding:0 10px 14px}
@@ -45,7 +45,7 @@ progress{width:100%;accent-color:var(--navy)}
 <body>
 <form id="login" hidden>
   <img src="logo.png" alt="สถาบันบำราศนราดูร"><h1>เข้าสู่ระบบผู้ดูแลเว็บ</h1>
-  <div class="f"><label for="em">ชื่อผู้ใช้</label><input id="em" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+  <div class="f"><label for="em">ชื่อผู้ใช้</label><input id="em" name="nursing-admin-user" value="admin" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
   <div class="f"><label for="pw">รหัสผ่าน</label><div class="pwbox"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button type="button" id="eye" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 20 20 4"/></svg></button></div></div>
   <button class="btn main" id="in" style="width:100%">เข้าสู่ระบบ</button>
   <button type="button" class="btn" id="fg" style="width:100%;margin-top:8px">ลืมรหัสผ่าน</button>
@@ -294,7 +294,11 @@ async function migrate(missing) {
 }
 
 // ---------- เริ่มทำงาน ----------
-function showLogin(t = '') { $('app').hidden = true; $('login').hidden = false; say($('lmsg'), t, t ? 'bad' : ''); }
+// เบราว์เซอร์อาจเติมชื่อหรือรหัสของเว็บอื่นในบัญชี GitHub เดียวกัน จึงคืนค่าเริ่มต้นจนกว่าผู้ใช้จะเริ่มพิมพ์
+let typed = false;
+for (const k of ['keydown', 'paste', 'pointerdown']) $('login').addEventListener(k, () => { typed = true; });
+const fresh = () => { if (!typed) { if ($('em').value !== 'admin') $('em').value = 'admin'; if ($('pw').value) $('pw').value = ''; } };
+function showLogin(t = '') { $('app').hidden = true; $('login').hidden = false; say($('lmsg'), t, t ? 'bad' : ''); if (!t) for (const ms of [50, 300, 1000, 2500]) setTimeout(fresh, ms); }
 async function boot() {
   $('notes').innerHTML = '';
   if (demo) {
